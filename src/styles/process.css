@@ -76,7 +76,7 @@ html:not(.js) .proc__you { display: none; }
 .pa-sup small { grid-column: 1 / -1; color: #4a5c6a; font-size: 14px; }
 .pa-tog { width: 40px; height: 24px; padding: 3px; border-radius: 999px; background: var(--pb-petrol); }
 .pa-tog i { display: block; width: 18px; height: 18px; margin-left: 16px; border-radius: 50%; background: var(--pb-mist); }
-.pa-stop { grid-column: 1 / -1; justify-self: start; margin-top: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(6, 20, 27, .25); font-weight: 600; font-size: 14px; }
+.pa-stop { grid-column: 1 / -1; justify-self: stretch; text-align: center; margin-top: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(6, 20, 27, .25); font-weight: 600; font-size: 14px; }
 @media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
   html.js .proc__art { grid-column: 2; grid-row: 1 / span 4; align-self: center; justify-self: end; width: min(100%, 400px); transform: translate3d(0, calc(var(--d, 0) * -64px), 0); }
   html.js .proc__name { font-size: clamp(88px, min(12vw, 22svh), 200px); grid-column: 1; }
