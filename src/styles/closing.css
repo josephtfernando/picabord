@@ -3,7 +3,7 @@
 footer.closing { height: auto !important; min-height: 100svh; display: flex; flex-direction: column; background: #142b30; }
 footer.closing > .closing__wrap { flex: 1; height: auto; min-height: 100svh; display: flex; flex-direction: column; }
 /* an eased fade in from the FAQ's ground, with real air above the heading */
-footer.closing .closing__top { flex: 1 1 auto; height: auto !important; min-height: 0 !important; padding: 200px 0 var(--s-7) !important; --bg: #142b30; display: flex; align-items: center; }
+footer.closing .closing__top { flex: 1 1 auto; height: auto !important; min-height: 0 !important; padding: 200px 0 var(--s-6) !important; --bg: #142b30; display: flex; align-items: center; }
 footer.closing .closing__top::before { display: block; height: 320px; bottom: auto; background: linear-gradient(to bottom, #2e464c 0, #2b434a 10%, #263e45 24%, #1f363c 42%, #1a3036 62%, #162d33 82%, #142b30 100%); }
 #questions { padding-bottom: 160px !important; }
 .enq__grid { row-gap: var(--s-7); }
@@ -18,3 +18,5 @@ footer.closing .closing__top::before { display: block; height: 320px; bottom: au
 .foot__legal { font-size: 15px; color: var(--muted); }
 .nav--dark:not(.is-open) { --bg: #142b30; --line: rgba(233,236,232,.16); }
 @media (max-width: 819px) { .foot__nav { margin: 0; width: 100%; } footer.closing .closing__top { padding-top: 140px !important; } #questions { padding-bottom: 96px !important; } }
+/* a 900px-tall desktop: keep the whole closing on one screen (the fade above still gives the air) */
+@media (min-width: 1024px) and (max-height: 960px) { footer.closing .closing__top { padding-top: 130px !important; padding-bottom: var(--s-5) !important; } .closing__bottom { padding-block: var(--s-4); } }
