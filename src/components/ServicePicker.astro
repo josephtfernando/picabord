@@ -1,0 +1,50 @@
+---
+import { services } from '../data/content';
+import Mark from './Mark.astro';
+import Ill from './Ill.astro';
+import '../styles/svc.css';
+---
+<section class="section tone-a svc" id="services" aria-labelledby="svc-h">
+  <div class="wrap grid svc__grid">
+    <div class="svc__left">
+      <div class="section-head">
+        <h2 id="svc-h">Start from the problem, not the product.</h2>
+        <p class="t-lead">Pick what is slowing your team down. Each row points to the kind of software Picabord builds for it.</p>
+      </div>
+      <ul class="needs" aria-label="Business problems" style="--i:0">
+        <li class="needs__bar" aria-hidden="true"></li>
+        {services.map((s, i) => (
+          <li><button class="need" type="button" id={`need-${s.id}`} data-need={s.id} data-i={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`ans-${s.id}`}>
+            <span>{s.need}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </button></li>
+        ))}
+      </ul>
+    </div>
+    <div class="answers">
+      {services.map((s, i) => (
+        <div class="answer card" id={`ans-${s.id}`} role="region" aria-labelledby={`need-${s.id}`} hidden={i !== 0}>
+          <div class="card__top"><Mark /></div>
+          <div class="answer__art"><Ill id={s.id} /></div>
+          <h3>{s.name}</h3>
+          <div class="answer__cols">
+            <div><p class="label">In plain words</p><p>{s.plain}</p></div>
+            <div><p class="label">For your engineers</p><p>{s.tech}</p></div>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="needs-m">
+      {services.map((s, i) => (
+        <details name="svc-m" open={i === 0}>
+          <summary>{s.need}<svg class="pm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path class="pm__v" d="M12 5v14"/></svg></summary>
+          <div class="answer-m">
+            <h3>{s.name}</h3>
+            <p class="label">In plain words</p><p>{s.plain}</p>
+            <p class="label">For your engineers</p><p>{s.tech}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

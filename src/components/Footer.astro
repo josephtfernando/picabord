@@ -1,0 +1,30 @@
+---
+import Mark from './Mark.astro';
+import Contact from './Contact.astro';
+import { EMAIL, NAV } from '../data/content';
+---
+<footer class="closing" id="contact">
+  <div class="wrap closing__wrap">
+  <div class="closing__top"><Contact /></div>
+  <div class="closing__bottom">
+    <div class="closing__in">
+      <div class="grid footer__grid">
+        <div class="footer__brand">
+          <a class="plogo" href="#top" aria-label="Picabord, back to top"><Mark /><span class="plogo__name">PICABORD</span></a>
+          <p class="footer__tag">Built for every horizon.</p>
+          <p class="footer__lede">Software engineering from Chennai, Tamil Nadu, India.</p>
+        </div>
+        <div class="footer__col"><h3>Explore</h3><ul>{NAV.map(([id, l]) => <li><a href={`#${id}`}>{l}</a></li>)}</ul></div>
+        <div class="footer__col"><h3>Contact</h3><ul><li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li><li><a href="#enquire">Send an enquiry</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>© 2026 Picabord Technologies (Pvt.) Ltd.</span>
+      </div>
+    </div>
+  </div>
+</div>
+</footer>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#enquire">Start a project</a>
+  <a class="btn btn--secondary" href={`mailto:${EMAIL}`}>Email us</a>
+</nav>

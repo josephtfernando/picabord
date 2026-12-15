@@ -1,0 +1,17 @@
+---
+import Mark from './Mark.astro';
+import { clauses } from '../data/content';
+---
+<section class="section tone-a terms" id="terms" aria-labelledby="terms-h">
+  <div class="wrap">
+    <article class="sheet card">
+      <Mark class="sheet__mark" />
+      <h2 id="terms-h" data-rv>Price and ownership are settled before work starts.</h2>
+      <p class="sheet__rates">The price, scope and deliverables are agreed in writing. Rates sit below agency rates because you pay for engineering time, not agency overhead.</p>
+      <ol class="clauses" data-stagger>
+        {clauses.map((c) => <li><span class="clause__n">{c.n}</span><h3>{c.t}</h3><p>{c.d}</p></li>)}
+      </ol>
+      <p class="sheet__sign">If we cannot do the work well, we say so on the first call.</p>
+    </article>
+  </div>
+</section>

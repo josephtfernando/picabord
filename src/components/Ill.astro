@@ -1,0 +1,96 @@
+---
+// One picture per service: drawn in once when its answer is picked, then a short loop of that service at work.
+// Static (reduced motion), every picture rests on its finished frame. Motion lives in src/styles/svc.css.
+const { id } = Astro.props;
+const lit = 'fill: var(--pb-petrol); fill-opacity: .14; stroke: none';
+---
+<svg class={`ill ill--${id}`} viewBox="0 0 400 220" aria-hidden="true" focusable="false">
+{id === 'websites' && <>
+  {/* an edit: the cursor picks a line, the line is retyped, the page says saved */}
+  <rect class="d" pathLength="1" x="50" y="20" width="300" height="180" rx="10"/>
+  <path class="d" pathLength="1" style="--dl:.3s" d="M50 56H350"/>
+  <circle class="pop f" style="--dl:.4s" cx="72" cy="38" r="4"/><circle class="pop f" style="--dl:.5s" cx="88" cy="38" r="4"/><circle class="pop f" style="--dl:.6s" cx="104" cy="38" r="4"/>
+  <rect class="d t" pathLength="1" style="--dl:.5s" x="74" y="78" width="100" height="70" rx="4"/>
+  <path class="d" pathLength="1" style="--dl:.6s" d="M196 86H322"/>
+  <path class="d" pathLength="1" style="--dl:.7s" d="M196 106H300"/>
+  <path class="d w-type" pathLength="1" style="--dl:.8s" d="M196 126H290"/>
+  <path class="d t" pathLength="1" style="--dl:.9s" d="M74 172H326"/>
+  <g class="w-saved"><circle class="f" cx="328" cy="38" r="9"/><path class="on-f" d="M324 38.5l3 3 5.5-6"/></g>
+  <circle class="w-ring" cx="292" cy="127" r="11"/>
+  <path class="cur f" d="M0 0V17L4.5 13L8 20.5L11 19L7.5 11.5H13Z"/>
+</>}
+{id === 'erp' && <>
+  {/* one order moves through stock and into billing, each stop lighting as it arrives */}
+  <path class="d t" pathLength="1" d="M84 110H180M220 110H302"/>
+  <circle class="e-l e-l1" style={lit} cx="70" cy="110" r="14"/>
+  <rect class="e-l e-l2" style={lit} x="180" y="90" width="40" height="40"/>
+  <rect class="e-l e-l3" style={lit} x="302" y="86" width="32" height="48"/>
+  <circle class="d" pathLength="1" style="--dl:.2s" cx="70" cy="110" r="14"/>
+  <path class="pop" style="--dl:.4s" d="M180 90h40v40h-40zM180 104h40M194 90v14"/>
+  <path class="pop" style="--dl:.55s" d="M302 86h32v48h-32zM309 100h18M309 110h18M309 120h10"/>
+  <circle class="f e-dot" cx="0" cy="110" r="6"/>
+</>}
+{id === 'crm' && <>
+  {/* a follow-up comes due, is done, and lands on the customer's record */}
+  <rect class="d" pathLength="1" x="60" y="40" width="210" height="140" rx="10"/>
+  <circle class="d" pathLength="1" style="--dl:.3s" cx="102" cy="84" r="17"/>
+  <path class="d" pathLength="1" style="--dl:.5s" d="M134 78H238"/>
+  <path class="d t" pathLength="1" style="--dl:.6s" d="M134 94H208"/>
+  <path class="d" pathLength="1" style="--dl:.7s" d="M86 126H244"/>
+  <path class="d t" pathLength="1" style="--dl:.8s" d="M86 144H192"/>
+  <path class="c-log" d="M86 162H220"/>
+  <path class="d" pathLength="1" style="--dl:.9s" d="M318 92h28l-4-8V70a10 10 0 0 0-20 0v14zM326 98a6 6 0 0 0 12 0"/>
+  <circle class="f c-badge" cx="345" cy="62" r="5"/>
+  <g class="c-chip"><rect x="296" y="122" width="84" height="36" rx="18"/><path class="c-chk" pathLength="1" d="M311 140l6 6 10-12"/><path class="t" d="M336 140h30"/></g>
+</>}
+{id === 'automation' && <>
+  {/* a document goes in, the job runs, three outputs come out */}
+  <path class="d" pathLength="1" d="M26 84h46v58H26zM34 98h30M34 110h30M34 122h18"/>
+  <path class="d t" pathLength="1" style="--dl:.3s" d="M80 113H132"/>
+  <circle class="d" pathLength="1" style="--dl:.4s" cx="158" cy="113" r="26"/>
+  <path class="a-hub" d="M146 113h24M158 101v24"/>
+  <path class="d t" pathLength="1" style="--dl:.6s" d="M184 113C226 113 226 45 288 45"/>
+  <path class="d t" pathLength="1" style="--dl:.65s" d="M184 113H288"/>
+  <path class="d t" pathLength="1" style="--dl:.7s" d="M184 113C226 113 226 181 288 181"/>
+  <rect class="a-l" style={lit} x="288" y="26" width="84" height="38" rx="6"/>
+  <rect class="a-l" style={lit} x="288" y="94" width="84" height="38" rx="6"/>
+  <rect class="a-l" style={lit} x="288" y="162" width="84" height="38" rx="6"/>
+  <rect class="pop" style="--dl:.8s" x="288" y="26" width="84" height="38" rx="6"/><path class="pop" style="--dl:.85s" d="M300 40h40M300 52h24"/>
+  <rect class="pop" style="--dl:.9s" x="288" y="94" width="84" height="38" rx="6"/><circle class="pop f" style="--dl:.95s" cx="306" cy="113" r="4"/><path class="pop" style="--dl:.95s" d="M320 113h38"/>
+  <rect class="pop" style="--dl:1s" x="288" y="162" width="84" height="38" rx="6"/><path class="pop" style="--dl:1.05s" d="M302 188V176a8 8 0 0 1 16 0v12zM332 176h28M332 188h18"/>
+  <rect class="f a-in" x="-5" y="-5" width="10" height="10" rx="2"/>
+  <rect class="f a-out a-o1" x="-5" y="-5" width="10" height="10" rx="2"/>
+  <rect class="f a-out a-o2" x="-5" y="-5" width="10" height="10" rx="2"/>
+  <rect class="f a-out a-o3" x="-5" y="-5" width="10" height="10" rx="2"/>
+</>}
+{id === 'custom' && <>
+  {/* the parts of your process snap into place, then a piece of work runs through them */}
+  <rect class="k-l k-l1" style={lit} x="36" y="88" width="84" height="48" rx="6"/>
+  <rect class="k-l k-l2" style={lit} x="158" y="88" width="84" height="48" rx="6"/>
+  <rect class="k-l k-l3" style={lit} x="280" y="30" width="84" height="48" rx="6"/>
+  <rect class="k-l k-l3" style={lit} x="280" y="146" width="84" height="48" rx="6"/>
+  <rect class="blk" style="--dx:-24px;--dy:16px;--dl:0s" x="36" y="88" width="84" height="48" rx="6"/>
+  <rect class="blk" style="--dx:16px;--dy:-24px;--dl:.1s" x="158" y="88" width="84" height="48" rx="6"/>
+  <rect class="blk" style="--dx:24px;--dy:12px;--dl:.2s" x="280" y="30" width="84" height="48" rx="6"/>
+  <rect class="blk" style="--dx:-16px;--dy:-16px;--dl:.3s" x="280" y="146" width="84" height="48" rx="6"/>
+  <path class="d t" pathLength="1" style="--dl:.6s" d="M120 112H158"/>
+  <path class="d t" pathLength="1" style="--dl:.7s" d="M242 112C262 112 262 54 280 54"/>
+  <path class="d t" pathLength="1" style="--dl:.75s" d="M242 112C262 112 262 170 280 170"/>
+  <path class="d" pathLength="1" style="--dl:.8s" d="M50 112h30M172 112h28M294 54h36M294 170h36"/>
+  <circle class="f k-t k-t1" cx="0" cy="0" r="6"/>
+  <circle class="f k-t k-t2" cx="0" cy="0" r="6"/>
+  <circle class="f k-t k-t3" cx="0" cy="0" r="6"/>
+</>}
+{id === 'results' && <>
+  {/* the agreed outcome is a line on the page; the work climbs to it and it is signed off */}
+  <rect class="d" pathLength="1" x="80" y="14" width="180" height="192" rx="10"/>
+  <path class="d" pathLength="1" style="--dl:.3s" d="M104 46H200"/>
+  <path class="d t" pathLength="1" style="--dl:.4s" d="M104 68H236"/>
+  <path class="d t" pathLength="1" style="--dl:.5s" d="M104 88H220"/>
+  <path class="r-goal" d="M104 146H236"/>
+  <path class="d t" pathLength="1" style="--dl:.6s" d="M104 186H236"/>
+  <path class="r-line" pathLength="1" d="M104 180C118 176 124 168 136 170S158 160 170 162S194 152 206 150S226 144 236 140"/>
+  <g class="r-done"><circle class="f" cx="310" cy="110" r="24"/><path class="r-chk on-f" pathLength="1" d="M299 110l8 9 15-18"/></g>
+  <circle class="d" pathLength="1" style="--dl:.7s" cx="310" cy="110" r="24"/>
+</>}
+</svg>

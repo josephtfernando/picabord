@@ -1,0 +1,19 @@
+---
+import { faqs } from '../data/content';
+---
+<section class="section tone-b qa" id="questions" aria-labelledby="qa-h">
+  <div class="wrap">
+    <div class="qa__panel card">
+      <h2 id="qa-h" data-rv>Questions about software work</h2>
+      <p class="qa__sub">Plain answers about price, timing and what stays yours.</p>
+      <div class="qa__list" data-stagger>
+        {faqs.map((f, i) => (
+          <details name="faq" open={i === 0}>
+            <summary><span>{f.q}</span><span class="pill"><svg class="pm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path class="pm__v" d="M12 5v14"/></svg></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

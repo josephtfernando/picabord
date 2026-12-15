@@ -1,0 +1,17 @@
+/* One last screen: the enquiry and the footer share a single deep petrol ground, at least a full viewport tall. */
+footer.closing { height: auto !important; min-height: 100svh; display: flex; flex-direction: column; background: #142b30; }
+footer.closing > .closing__wrap { flex: 1; height: auto; min-height: 100svh; display: flex; flex-direction: column; }
+.closing__top { flex: 1 1 auto; height: auto !important; min-height: 0 !important; padding: calc(var(--nav) + 32px) 0 var(--s-6) !important; --bg: #142b30; }
+.closing__top::before { display: none; }
+.closing__bottom { flex: none; height: auto !important; padding: 0 0 var(--s-4); background: none; }
+.closing__in { gap: var(--s-4); padding-top: var(--s-5); border-top: 1px solid rgba(233,236,232,.2); }
+.footer__tag { font-size: clamp(24px, 1.6vw + 12px, 34px); }
+.footer__legal { border-top: 0; padding-top: 0; }
+.enq__grid { row-gap: var(--s-6); }
+.nav--dark:not(.is-open) { --bg: #142b30; --line: rgba(233,236,232,.16); }
+@media (min-width: 1024px) {
+  .closing__bottom ul a { min-height: 32px; }
+  .closing__top { padding-top: calc(var(--nav) + 16px) !important; padding-bottom: var(--s-4) !important; }
+  .enq__grid { row-gap: var(--s-4); }
+  .closing__in { padding-top: var(--s-4); gap: var(--s-3); }
+}

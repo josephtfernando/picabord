@@ -1,0 +1,46 @@
+---
+import Mark from './Mark.astro';
+import { EMAIL, services } from '../data/content';
+---
+<div class="enq" id="enquire" role="region" aria-labelledby="enq-h">
+  <div class="grid enq__grid">
+    <div class="enq__left">
+      <div class="section-head"><h2 id="enq-h" data-rv>Tell us what needs to work better.</h2></div>
+      <div class="card-biz card">
+        <div class="card__top"><Mark /><span class="plogo__name">PICABORD</span></div>
+        <p class="card-biz__mail">{EMAIL}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={`mailto:${EMAIL}`}>Email us</a>
+        </div>
+        <p class="card-biz__foot">Chennai, Tamil Nadu, India · Replies within 48 hours</p>
+      </div>
+    </div>
+      <form class="form" data-form action={`mailto:${EMAIL}`} method="post" enctype="text/plain" data-endpoint="" data-sent="Your enquiry is in. We reply within 48 hours." novalidate>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+          <p class="field__error" id="f-name-err" hidden>Write your name.</p>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+          <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p>
+        </div>
+        <fieldset class="field opts">
+          <legend>What do you need?</legend>
+          <div>
+            {[['not-sure', 'Not sure yet'], ...services.map((s) => [s.id, s.name.replace(' as a service', '')])].map(([v, n], i) => (
+              <label class="opt"><input type="radio" name="service" value={v} checked={i === 0}><span class="opt__key" aria-hidden="true">{String.fromCharCode(65 + i)}</span><span class="opt__name">{n}</span><svg class="opt__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-need">What do you need built?</label>
+          <textarea id="f-need" name="message" rows="1" placeholder="A sentence or two is enough" required aria-describedby="f-need-err"></textarea>
+          <p class="field__error" id="f-need-err" hidden>Write what you need built, in plain words.</p>
+        </div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Send enquiry</button><span class="hint">press <kbd>Enter ↵</kbd></span></div>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+  </div>
+</div>

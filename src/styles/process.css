@@ -1,0 +1,60 @@
+/* process: its own full-screen petrol ground. Stacked by default (a vertical line, a dot per stage);
+   on a wide screen with motion it pins one stage at a time and the engineer's dot runs the line under it (src/scripts/ui.ts). */
+#process {
+  --ink: var(--pb-mist); --muted: rgba(233, 236, 232, .68); --hair: rgba(233, 236, 232, .2);
+  height: auto; min-height: 100vh; min-height: 100svh;
+  background: var(--pb-petrol); color: var(--ink);
+}
+.proc__stage { position: relative; display: flex; flex-direction: column; gap: var(--s-8); }
+.proc__head { display: grid; gap: var(--s-4); }
+.proc__head h2 { color: var(--ink); }
+.proc__lead { font-size: var(--t-lead); line-height: 1.5; max-width: 44ch; color: var(--muted); }
+
+.proc__list { list-style: none; margin: 0; padding: 0 0 0 44px; position: relative; display: grid; gap: var(--s-8); }
+.proc__list::before { content: ""; position: absolute; left: 7px; top: 12px; bottom: 0; width: 1px; background: var(--hair); }
+.proc__item { position: relative; display: grid; gap: var(--s-4); align-content: start; }
+/* the dot sits on the numeral's 24px line; ui.ts puts the marker on the same spot */
+.proc__item::before { content: ""; position: absolute; left: -42px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--pb-petrol); border: 1px solid rgba(233, 236, 232, .55); }
+.proc__n { font: 500 14px/24px var(--font-text); letter-spacing: .08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.proc__name { margin: 0; font: 500 clamp(56px, 13vw, 112px)/1 var(--font-display); letter-spacing: -.045em; color: var(--ink); }
+.proc__plain { font: 400 clamp(19px, .8vw + 14px, 28px)/1.4 var(--font-display); letter-spacing: -.01em; max-width: 34ch; }
+.proc__out { display: grid; gap: 6px; max-width: 34ch; padding-top: var(--s-3); border-top: 1px solid var(--hair); line-height: 1.45; }
+.proc__out span { font: 600 13px/1.3 var(--font-text); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+.proc__rail { display: none; }
+.proc__you { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; }
+.proc__you i { display: block; width: 21px; height: 21px; margin: -10.5px 0 0 -10.5px; border-radius: 50%; background: var(--pb-mist); box-shadow: 0 0 0 5px var(--pb-petrol), 0 0 0 6px rgba(233, 236, 232, .45); }
+.proc__you b { display: none; }
+html:not(.js) .proc__you { display: none; }
+
+/* a wide screen with motion: one 100svh stage held while the section scrolls 3.5 more screens */
+@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  html.js #process { height: 450vh; height: 450svh; padding: 0; }
+  html.js #process > .wrap { height: 100%; display: block; }
+  html.js .proc__stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 0; padding: calc(var(--nav) + 28px) 0 28px; }
+
+  html.js .proc__head { display: flex; align-items: end; justify-content: space-between; gap: var(--s-7); padding-bottom: var(--s-5); border-bottom: 1px solid var(--hair); }
+  html.js .proc__head h2 { font-size: clamp(24px, 1vw + 14px, 32px); line-height: 1.15; letter-spacing: var(--display-tracking); max-width: 24ch; }
+  html.js .proc__lead { font-size: 16px; max-width: 46ch; }
+
+  html.js .proc__list { padding: 0; display: grid; align-items: center; gap: 0; }
+  html.js .proc__list::before, html.js .proc__item::before { display: none; }
+  /* all four share one cell; ui.ts sets each one's opacity and --d (its distance from the current stage) */
+  html.js .proc__item { grid-area: 1 / 1; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-5) var(--gutter); align-items: start; }
+  html.js .proc__item + .proc__item { opacity: 0; }
+  html.js .proc__n, html.js .proc__name { grid-column: 1 / -1; }
+  html.js .proc__name { font-size: clamp(96px, min(15vw, 24svh), 232px); line-height: 1.02; letter-spacing: -.05em; transform: translate3d(0, calc(var(--d, 0) * -48px), 0); }
+  html.js .proc__n { transform: translate3d(0, calc(var(--d, 0) * -32px), 0); }
+  html.js :is(.proc__plain, .proc__out) { transform: translate3d(0, calc(var(--d, 0) * -96px), 0); }
+  html.js .proc__out { align-self: start; }
+
+  html.js .proc__rail { display: block; position: relative; padding-top: 44px; }
+  html.js .proc__line { position: absolute; left: 12.5%; right: 12.5%; top: 44px; height: 1px; background: var(--hair); }
+  html.js .proc__line i { position: absolute; inset: 0; background: var(--pb-mist); transform-origin: 0 50%; transform: scaleX(0); }
+  html.js .proc__ticks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html.js .proc__tick { position: relative; min-height: 44px; padding: 16px 8px 0; border: 0; background: none; cursor: pointer; font: 500 15px/1.2 var(--font-text); color: var(--muted); transition: color 400ms var(--ease); }
+  html.js .proc__tick::before { content: ""; position: absolute; left: 50%; top: -5px; width: 9px; height: 9px; margin-left: -5px; border-radius: 50%; background: var(--pb-petrol); border: 1px solid rgba(233, 236, 232, .55); }
+  html.js .proc__tick:hover, html.js .proc__tick[aria-current] { color: var(--ink); }
+  html.js .proc__tick:focus-visible { outline: 2px solid var(--pb-mist); outline-offset: 4px; border-radius: 4px; }
+  html.js .proc__you b { display: block; position: absolute; left: 0; bottom: 24px; translate: -50% 0; white-space: nowrap; font: 600 13px/1 var(--font-text); letter-spacing: .02em; color: var(--ink); }
+}

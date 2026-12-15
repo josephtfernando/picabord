@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import ServicePicker from '../components/ServicePicker.astro';
+import SystemSwitch from '../components/SystemSwitch.astro';
+import ProcessArc from '../components/ProcessArc.astro';
+import Chain from '../components/Chain.astro';
+import Agreement from '../components/Agreement.astro';
+import Questions from '../components/Questions.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base
+  title="Picabord: websites, ERP, CRM and custom software in Chennai"
+  description="Picabord builds websites, business systems and custom software for business teams from Chennai. The engineer who replies plans and builds your work."
+  moments
+>
+  <!-- type: service. deal: nav, hero, footer and close from the approved plan (mark window hero, petrol closing horizon); buttons solid; palette: client brand via start.mjs brand (Sora + Manrope).
+       moments: word-highlight on the chain statement (#chain, one dealt moment: the statement lights up), plus the one-shot strike of the middle links when the rows enter view. -->
+  <Nav />
+  <main id="top">
+    <Hero />
+    <ServicePicker />
+    <SystemSwitch />
+    <ProcessArc />
+    <Chain />
+    <Agreement />
+    <Questions />
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/ui';
+    import '../scripts/flow';
+  </script>
+</Base>

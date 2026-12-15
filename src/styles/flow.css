@@ -1,0 +1,8 @@
+/* Page-wide motion: headings rise once, lists step in. Hover and press stay with the motion layer. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-rv]:not(.is-in) { opacity: 0; transform: translateY(16px); }
+  [data-rv] { transition: opacity 800ms var(--ease) calc(var(--rv, 0) * 120ms), transform 800ms var(--ease-enter) calc(var(--rv, 0) * 120ms); }
+
+  html.js [data-stagger]:not(.is-in) > * { opacity: 0; transform: translateY(14px); }
+  [data-stagger] > * { transition: opacity 700ms var(--ease) calc(var(--i, 0) * 90ms), transform 700ms var(--ease-enter) calc(var(--i, 0) * 90ms); }
+}

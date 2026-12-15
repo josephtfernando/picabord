@@ -1,0 +1,5 @@
+---
+import { VIEWBOX, pieces } from '../data/mark';
+const { class: cls = '' } = Astro.props;
+---
+<svg class={`pmark ${cls}`} viewBox={VIEWBOX} fill="currentColor" aria-hidden="true" focusable="false"><path d={pieces.left}/><path d={pieces.right}/><path d={pieces.centre}/></svg>

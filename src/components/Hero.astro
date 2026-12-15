@@ -1,0 +1,18 @@
+---
+import { EMAIL } from '../data/content';
+import { VIEWBOX, pieces } from '../data/mark';
+const mark = `${pieces.left} ${pieces.right} ${pieces.centre}`;
+---
+<section class="hero hero--mark" aria-labelledby="hero-h">
+  <span class="hero__tone" aria-hidden="true"></span><span class="hero__glow" aria-hidden="true"></span><span class="hero__grain" aria-hidden="true"></span>
+  <div class="wrap hero__wrap">
+    <div class="hero-text hero__text hero__stack">
+      <svg class="hero__mark" viewBox={VIEWBOX} aria-hidden="true" focusable="false"><path d={mark}/></svg>
+      <p class="hero__pill">Chennai · Software engineering</p>
+      <h1 id="hero-h"><span class="ln"><span>Software that fits</span></span>
+<span class="ln"><span>how your team works</span></span></h1>
+      <p class="hero__lead">Picabord builds websites, business systems and custom software from Chennai. The engineer who replies plans and builds your work.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="#enquire">Start a project</a><a class="btn btn--secondary" href="#services">Find a service for your problem</a></div>
+    </div>
+  </div>
+</section>

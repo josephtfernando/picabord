@@ -1,0 +1,167 @@
+/* services: the need rows, the answer card, and each service's picture (src/components/Ill.astro).
+   Every picture rests on its finished frame; with motion allowed it draws in when picked, then loops. */
+.svc { --io: cubic-bezier(.45, 0, .25, 1); }
+
+/* the pictures, at rest */
+.ill { width: 100%; height: 100%; overflow: visible; }
+.ill * { fill: none; stroke: var(--pb-petrol); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ill .t { stroke: var(--pb-titanium); }
+.ill .f { fill: var(--pb-petrol); stroke: none; }
+.ill .on-f { stroke: var(--pb-mist); stroke-width: 2.4; }
+/* drawn strokes scale with the picture: a non-scaling stroke measures its dash on screen, which leaves a gap at the end */
+.ill .d, .ill .c-chk, .ill .r-line, .ill .r-chk { stroke-dasharray: 1; stroke-dashoffset: 0; vector-effect: none; }
+.ill :is(.w-type, .c-log) { transform-box: fill-box; transform-origin: 0 50%; }
+.ill :is(.w-ring, .a-hub, .blk, .pop) { transform-box: fill-box; transform-origin: center; }
+.ill .cur { transform: translate(292px, 128px); }
+.ill .w-ring { opacity: 0; }
+.ill .e-dot { transform: translateX(70px); }
+.ill :is(.e-l, .a-l, .k-l, .a-in, .a-out, .k-t, .c-badge) { opacity: 0; }
+.ill .r-goal { stroke: var(--pb-titanium); stroke-dasharray: 4 6; }
+.ill .a-out, .ill .k-t { offset-rotate: 0deg; }
+.ill .a-o1 { offset-path: path("M184 113C226 113 226 45 288 45"); }
+.ill .a-o2 { offset-path: path("M184 113H288"); }
+.ill .a-o3 { offset-path: path("M184 113C226 113 226 181 288 181"); }
+.ill .k-t1 { offset-path: path("M78 112H200"); }
+.ill .k-t2 { offset-path: path("M200 112H242C262 112 262 54 280 54H322"); }
+.ill .k-t3 { offset-path: path("M200 112H242C262 112 262 170 280 170H322"); }
+
+/* the rows: the picked one reads in ink, its arrow comes in from the left; a press answers at once */
+@media (min-width: 1024px) {
+  .need:focus-visible { outline-offset: -2px; }
+  .need:active > span { opacity: .7; }
+  /* every answer shares one cell, so the outgoing card can fade while the next one rises */
+  .svc .answer { grid-area: 1 / 1; min-height: 0; }
+  .svc .answer.is-leaving { pointer-events: none; z-index: 0; }
+  /* one left edge (mark, picture panel, name, columns) and one rhythm: 24 / 32 / 16 */
+  .svc .answer__art { --ap: var(--s-5); position: relative; flex: 1 1 0; min-height: 150px; max-height: 340px; margin-top: var(--s-5); background: rgba(20, 43, 48, .045); border: 1px solid rgba(6, 20, 27, .08); border-radius: var(--r-sm); }
+  /* the picture fills the panel inside its padding and is centred there, whatever the panel's height */
+  .svc .answer__art .ill { position: absolute; left: var(--ap); top: var(--ap); width: calc(100% - 2 * var(--ap)); height: calc(100% - 2 * var(--ap)); max-height: none; }
+  .svc .answer h3 { margin-top: var(--s-6); }
+  .svc .answer__cols { margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--edge); align-items: start; }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+  .svc .answer__art { --ap: var(--s-4); margin-top: var(--s-4); }
+  .svc .answer h3 { margin-top: var(--s-5); }
+}
+/* a narrow desktop: the longer needs run to two lines, so the rows grow to hold them */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .svc .needs { --row: 68px; }
+  .svc .need { line-height: 1.15; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the rows: ink, arrow and bar move together, eased both ways (the site's flat rule stops button transitions) */
+  .svc .need { transition: color 420ms var(--io) !important; }
+  .svc .need svg { transition: opacity 420ms var(--io); }
+  .need[aria-pressed="true"] svg { animation: svc-arr 520ms var(--io) both; }
+  .svc .needs li.needs__bar { transition: transform 560ms var(--io); }
+
+  /* the card swaps: the old one fades out (ui.ts hides it after), the new sheet fades in and its parts rise in turn */
+  .answer:not([hidden]) { animation: svc-fade 520ms var(--io) both; }
+  .answer.is-leaving { animation: svc-out 380ms var(--io) both; }
+  .answer:not([hidden]):not(.is-leaving) > :is(.answer__art, h3, .answer__cols) { animation: svc-in 600ms var(--io) 60ms both; }
+  .answer:not([hidden]):not(.is-leaving) > h3 { animation-delay: 140ms; }
+  .answer:not([hidden]):not(.is-leaving) > .answer__cols { animation-delay: 200ms; }
+
+  /* drawn in once */
+  .answer:not([hidden]) .ill .d { animation: svc-draw 900ms var(--io) calc(var(--dl, 0s) + 120ms) backwards; }
+  .answer:not([hidden]) .ill .pop { animation: svc-pop 560ms var(--io) calc(var(--dl, 0s) + 120ms) backwards; }
+  .answer:not([hidden]) .ill .blk { animation: svc-snap 900ms var(--io) calc(var(--dl, 0s) + 120ms) backwards; }
+
+  /* then the loop; it waits for the drawing (--lp) */
+  .answer:not([hidden]) .ill { --lp: 1.4s; }
+  .answer:not([hidden]) .ill--custom { --lp: 1.8s; }
+  .answer:not([hidden]) .ill .w-type { animation: svc-draw 900ms var(--io) .92s backwards, w-type 3.2s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .cur { animation: w-cur 3.2s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .w-ring { animation: w-ring 3.2s ease-out var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .w-saved { animation: w-saved 3.2s var(--io) var(--lp) infinite both; }
+
+  .answer:not([hidden]) .ill .e-dot { animation: e-dot 3.6s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .e-l1 { animation: e-l1 3.6s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .e-l2 { animation: e-l2 3.6s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .e-l3 { animation: e-l3 3.6s var(--io) var(--lp) infinite both; }
+
+  .answer:not([hidden]) .ill .c-badge { animation: c-badge 3.6s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .c-chip { animation: c-chip 3.6s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .c-chk { animation: c-chk 3.6s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .c-log { animation: c-log 3.6s var(--io) var(--lp) infinite both; }
+
+  .answer:not([hidden]) .ill .a-in { animation: a-in 3.2s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .a-hub { animation: a-hub 3.2s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .a-out { animation: a-out 3.2s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .a-l { animation: a-l 3.2s var(--io) var(--lp) infinite both; }
+
+  .answer:not([hidden]) .ill .k-t1 { animation: k-ta 4s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill :is(.k-t2, .k-t3) { animation: k-tb 4s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .k-l1 { animation: k-l1 4s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .k-l2 { animation: k-l2 4s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .k-l3 { animation: k-l3 4s var(--io) var(--lp) infinite both; }
+
+  .answer:not([hidden]) .ill .r-line { animation: r-line 3.6s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .r-done { animation: r-done 3.6s var(--io) var(--lp) infinite both; }
+  .answer:not([hidden]) .ill .r-chk { animation: r-chk 3.6s var(--io) var(--lp) infinite both; }
+
+  /* off screen, the loops wait */
+  .svc.is-out .ill * { animation-play-state: paused !important; }
+
+  /* phone answers open and close smoothly, like the questions */
+  .needs-m details { interpolate-size: allow-keywords; }
+  .needs-m details::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size 520ms var(--io), opacity 420ms var(--io), content-visibility 520ms allow-discrete; }
+  .needs-m details[open]::details-content { block-size: auto; opacity: 1; }
+  .needs-m :is(.pm, .pm__v) { transition: transform 480ms var(--io); }
+}
+
+@keyframes svc-arr { from { opacity: 0; transform: translateX(-6px); } }
+@keyframes svc-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes svc-fade { from { opacity: 0; } }
+@keyframes svc-out { to { opacity: 0; } }
+@keyframes svc-draw { from { stroke-dashoffset: 1; } }
+@keyframes svc-pop { from { opacity: 0; transform: scale(.85); } }
+@keyframes svc-snap { from { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+
+/* websites: point, select, retype, saved */
+@keyframes w-cur {
+  0% { opacity: 0; transform: translate(336px, 194px); }
+  10% { opacity: 1; transform: translate(336px, 194px); }
+  34%, 76% { opacity: 1; transform: translate(292px, 128px); }
+  92%, 100% { opacity: 0; transform: translate(336px, 194px); }
+}
+@keyframes w-ring { 0%, 36% { opacity: 0; transform: scale(.5); } 42% { opacity: .9; transform: scale(1); } 56%, 100% { opacity: 0; transform: scale(1.4); } }
+@keyframes w-type { 0%, 40% { transform: scaleX(1); } 46% { transform: scaleX(0); } 50% { transform: scaleX(0); animation-timing-function: steps(7, end); } 72%, 100% { transform: scaleX(1); } }
+@keyframes w-saved { 0%, 72% { opacity: 0; } 78%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ERP: the order travels to stock, then to billing */
+@keyframes e-dot {
+  0% { opacity: 0; transform: translateX(70px); }
+  6% { opacity: 1; transform: translateX(70px); }
+  30%, 42% { transform: translateX(200px); }
+  66%, 80% { opacity: 1; transform: translateX(318px); }
+  88%, 100% { opacity: 0; transform: translateX(318px); }
+}
+@keyframes e-l1 { 0% { opacity: 0; } 8%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes e-l2 { 0%, 28% { opacity: 0; } 32%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes e-l3 { 0%, 64% { opacity: 0; } 68%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+
+/* CRM: a reminder comes due, is ticked, and is logged on the record */
+@keyframes c-badge { 0% { opacity: 0; } 10%, 50% { opacity: 1; } 58%, 100% { opacity: 0; } }
+@keyframes c-chip { 0%, 10% { opacity: 0; transform: translateX(10px); } 22%, 84% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes c-chk { 0%, 36% { stroke-dashoffset: 1; } 50%, 100% { stroke-dashoffset: 0; } }
+@keyframes c-log { 0%, 52% { opacity: 1; transform: scaleX(0); } 66%, 84% { opacity: 1; transform: scaleX(1); } 94%, 100% { opacity: 0; transform: scaleX(1); } }
+
+/* automation: one in, the job turns, three out */
+@keyframes a-in { 0% { opacity: 0; transform: translate(80px, 113px); } 4% { opacity: 1; transform: translate(80px, 113px); } 26% { opacity: 1; transform: translate(132px, 113px); } 30%, 100% { opacity: 0; transform: translate(132px, 113px); } }
+@keyframes a-hub { 0%, 28% { transform: rotate(0); } 40%, 100% { transform: rotate(90deg); } }
+@keyframes a-out { 0%, 38% { opacity: 0; offset-distance: 0%; } 42% { opacity: 1; offset-distance: 0%; } 64% { opacity: 1; offset-distance: 100%; } 68%, 100% { opacity: 0; offset-distance: 100%; } }
+@keyframes a-l { 0%, 62% { opacity: 0; } 68%, 86% { opacity: 1; } 96%, 100% { opacity: 0; } }
+
+/* custom: a piece of work runs through the blocks it was built from */
+@keyframes k-ta { 0% { opacity: 0; offset-distance: 0%; } 4% { opacity: 1; offset-distance: 0%; } 30% { opacity: 1; offset-distance: 100%; } 33%, 100% { opacity: 0; offset-distance: 100%; } }
+@keyframes k-tb { 0%, 30% { opacity: 0; offset-distance: 0%; } 33% { opacity: 1; offset-distance: 0%; } 64% { opacity: 1; offset-distance: 100%; } 68%, 100% { opacity: 0; offset-distance: 100%; } }
+@keyframes k-l1 { 0% { opacity: 0; } 6%, 28% { opacity: 1; } 36%, 100% { opacity: 0; } }
+@keyframes k-l2 { 0%, 28% { opacity: 0; } 34%, 52% { opacity: 1; } 60%, 100% { opacity: 0; } }
+@keyframes k-l3 { 0%, 60% { opacity: 0; } 66%, 86% { opacity: 1; } 94%, 100% { opacity: 0; } }
+
+/* results: the work climbs to the agreed line, then it is signed off */
+@keyframes r-line { 0% { opacity: 1; stroke-dashoffset: 1; } 42%, 88% { opacity: 1; stroke-dashoffset: 0; } 96%, 100% { opacity: 0; stroke-dashoffset: 0; } }
+@keyframes r-done { 0%, 42% { opacity: 0; } 50%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes r-chk { 0%, 46% { stroke-dashoffset: 1; } 58%, 100% { stroke-dashoffset: 0; } }

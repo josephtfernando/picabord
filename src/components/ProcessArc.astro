@@ -1,0 +1,34 @@
+---
+import { steps } from '../data/content';
+import '../styles/process.css';
+const n = steps.length;
+---
+<section class="section proc" id="process" aria-labelledby="proc-h">
+  <div class="wrap">
+    <div class="proc__stage" data-proc>
+      <div class="proc__head">
+        <h2 id="proc-h" data-rv>A direct line to the engineer doing the work.</h2>
+        <p class="proc__lead" data-rv style="--rv:1">The person who answers your first message plans the work, writes the code and answers your questions.</p>
+      </div>
+      <ol class="proc__list">
+        {steps.map((s, i) => (
+          <li class="proc__item" id={`proc-${i}`} data-stage={i}>
+            <p class="proc__n" aria-hidden="true">{String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</p>
+            <h3 class="proc__name">{s.name}</h3>
+            <p class="proc__plain">{s.plain}</p>
+            <p class="proc__out"><span>Output</span>{s.out}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="proc__rail">
+        <div class="proc__line" data-line aria-hidden="true"><i data-fill></i></div>
+        <div class="proc__ticks" role="group" aria-label="Go to a stage">
+          {steps.map((s, i) => (
+            <button type="button" class="proc__tick" data-go={i} aria-controls={`proc-${i}`} aria-current={i === 0 ? 'step' : undefined}>{s.name}</button>
+          ))}
+        </div>
+      </div>
+      <div class="proc__you" data-you aria-hidden="true"><i></i><b>Your engineer</b></div>
+    </div>
+  </div>
+</section>
