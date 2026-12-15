@@ -1,18 +1,13 @@
 ---
-import Mark from './Mark.astro';
 import { EMAIL, services } from '../data/content';
 ---
 <div class="enq" id="enquire" role="region" aria-labelledby="enq-h">
   <div class="grid enq__grid">
     <div class="enq__left">
       <div class="section-head"><h2 id="enq-h" data-rv>Tell us what needs to work better.</h2></div>
-      <div class="card-biz card">
-        <div class="card__top"><Mark /><span class="plogo__name">PICABORD</span></div>
-        <p class="card-biz__mail">{EMAIL}</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href={`mailto:${EMAIL}`}>Email us</a>
-        </div>
-        <p class="card-biz__foot">Chennai, Tamil Nadu, India · Replies within 48 hours</p>
+      <div class="enq__reach">
+        <a class="enq__mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <p>Chennai, Tamil Nadu, India · Replies within 48 hours</p>
       </div>
     </div>
       <form class="form" data-form action={`mailto:${EMAIL}`} method="post" enctype="text/plain" data-endpoint="" data-sent="Your enquiry is in. We reply within 48 hours." novalidate>
