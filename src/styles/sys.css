@@ -11,7 +11,7 @@
   background: linear-gradient(to bottom, #dfe4e1 0, #1f373d calc(var(--hand) * .7), #142b30 var(--hand), #142b30 calc(100% - var(--hand)), #2e464c calc(100% - var(--hand) * .55), #d0d8d6 100%);
 }
 main > section#system.sys { padding-block: var(--hand); }
-.sys__wrap .section-head { max-width: 900px; margin-bottom: 0; }
+#system .section-head { max-width: 900px; margin-bottom: 0; }
 #system .pin { gap: var(--s-5); }
 
 /* the switch: a dark glass pill, centred; the light thumb slides between the two halves */
@@ -115,6 +115,7 @@ html.js .sys__stage > * { grid-area: 1 / 1; }
 .app__rows li { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; min-height: 46px; border-bottom: 1px solid rgba(6, 20, 27, .08); font-size: 15px; font-variant-numeric: tabular-nums; }
 .app__rows li:last-child { border-bottom: 0; }
 .app__rows small { font-size: 13px; color: #4a5c6a; }
+.app__rows small { white-space: nowrap; }
 .app__inv > span { display: grid; gap: 2px; grid-column: 1 / span 2; }
 .app__big { font: 500 clamp(28px, 2.2vw, 36px)/1 var(--font-display); letter-spacing: var(--display-tracking-xl); }
 .app__big small { font: 400 15px var(--font-text); letter-spacing: 0; color: #4a5c6a; }
@@ -172,3 +173,4 @@ html.js .sys__stage > * { grid-area: 1 / 1; }
   html.js .sys__stage > * { transition: opacity 480ms var(--io), transform 480ms var(--io), visibility 0s linear 0s; }
   html.js .sys[data-state="today"] .app, html.js .sys[data-state="with"] .sys__tools { opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 360ms var(--io), transform 360ms var(--io), visibility 0s linear 360ms; }
 }
+@media (max-width: 1023px) { .app { align-self: start; } }
