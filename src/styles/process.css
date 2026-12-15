@@ -58,3 +58,28 @@ html:not(.js) .proc__you { display: none; }
   html.js .proc__tick:focus-visible { outline: 2px solid var(--pb-mist); outline-offset: 4px; border-radius: 4px; }
   html.js .proc__you b { display: block; position: absolute; left: 0; bottom: 24px; translate: -50% 0; white-space: nowrap; font: 600 13px/1 var(--font-text); letter-spacing: .02em; color: var(--ink); }
 }
+
+/* a piece of real UI per stage: a pale card on the petrol ground */
+.proc__art { display: block; max-width: 420px; padding: var(--s-4); border-radius: 14px; background: var(--pb-mist); color: var(--pb-ink); font-size: 15px; line-height: 1.4; }
+.proc__art ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.pa-b { max-width: 90%; padding: 9px 12px; margin: 0 0 8px; border-radius: 12px 12px 12px 4px; background: #fff; border: 1px solid rgba(6, 20, 27, .1); }
+.pa-b--me { margin-left: auto; border-radius: 12px 12px 4px 12px; background: var(--pb-petrol); border-color: var(--pb-petrol); color: var(--pb-mist); }
+.pa-meta { font-size: 13px; color: #4a5c6a; text-align: right; }
+.pa-scope li, .pa-build li { display: flex; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid rgba(6, 20, 27, .1); }
+.pa-scope li:last-child, .pa-build li:last-child { border-bottom: 0; }
+.pa-scope i, .pa-build i { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--pb-petrol); }
+.pa-scope i::after, .pa-build .is-done i::after { content: ""; display: block; width: 5px; height: 8px; margin: 2px 0 0 5.5px; border: solid var(--pb-mist); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(.85); }
+.pa-build li b { margin-left: auto; font-weight: 600; font-size: 13px; color: #4a5c6a; }
+.pa-build li:not(.is-done) i { background: none; border: 1.5px solid var(--pb-petrol); }
+.pa-sup { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; }
+.pa-sup p { font-weight: 600; }
+.pa-sup small { grid-column: 1 / -1; color: #4a5c6a; font-size: 14px; }
+.pa-tog { width: 40px; height: 24px; padding: 3px; border-radius: 999px; background: var(--pb-petrol); }
+.pa-tog i { display: block; width: 18px; height: 18px; margin-left: 16px; border-radius: 50%; background: var(--pb-mist); }
+.pa-stop { grid-column: 1 / -1; justify-self: start; margin-top: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(6, 20, 27, .25); font-weight: 600; font-size: 14px; }
+@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  html.js .proc__art { grid-column: 2; grid-row: 1 / span 4; align-self: center; justify-self: end; width: min(100%, 400px); transform: translate3d(0, calc(var(--d, 0) * -64px), 0); }
+  html.js .proc__name { font-size: clamp(88px, min(12vw, 22svh), 200px); grid-column: 1; }
+  html.js .proc__n { grid-column: 1; }
+  html.js :is(.proc__plain, .proc__out) { grid-column: 1; }
+}

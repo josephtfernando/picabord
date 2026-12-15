@@ -2,6 +2,13 @@
 import { steps } from '../data/content';
 import '../styles/process.css';
 const n = steps.length;
+// one small piece of real UI per stage: the thing you hold at the end of it
+const art = [
+  `<div class="pa-msg" aria-hidden="true"><p class="pa-b">We keep re-typing orders into three places.</p><p class="pa-b pa-b--me">Which tools do they live in today?</p><p class="pa-meta">Reply from your engineer</p></div>`,
+  `<ul class="pa-scope" aria-hidden="true"><li><i></i>Scope, in writing</li><li><i></i>Deliverables listed</li><li><i></i>One fixed price</li><li><i></i>Dates you can hold us to</li></ul>`,
+  `<ul class="pa-build" aria-hidden="true"><li class="is-done"><i></i>Orders screen<b>Shown</b></li><li class="is-done"><i></i>Stock levels<b>Shown</b></li><li><i></i>Billing<b>This week</b></li></ul>`,
+  `<div class="pa-sup" aria-hidden="true"><p>Monthly support</p><span class="pa-tog"><i></i></span><small>Backups, fixes, improvements</small><b class="pa-stop">Stop any time</b></div>`,
+];
 ---
 <section class="section proc" id="process" aria-labelledby="proc-h">
   <div class="wrap">
@@ -17,6 +24,7 @@ const n = steps.length;
             <h3 class="proc__name">{s.name}</h3>
             <p class="proc__plain">{s.plain}</p>
             <p class="proc__out"><span>Output</span>{s.out}</p>
+            <div class="proc__art" set:html={art[i]} />
           </li>
         ))}
       </ol>

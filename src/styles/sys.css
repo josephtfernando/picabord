@@ -122,6 +122,14 @@ html.js .sys__stage > * { grid-area: 1 / 1; }
 .app__note { font-size: 14px; color: #33444e; }
 .meter { height: 8px; border-radius: 999px; background: rgba(20, 43, 48, .1); box-shadow: inset 0 1px 2px rgba(6, 20, 27, .2) !important; overflow: hidden; }
 .meter i { display: block; width: 46%; height: 100%; border-radius: inherit; background: linear-gradient(#2e464c, #142b30); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18) !important; }
+/* the trail: one record, four steps, read from the same row the three cards use */
+.app__trail { grid-column: 1 / -1; display: grid; gap: 12px; padding: 14px 20px 18px; border-top: 1px solid rgba(6, 20, 27, .09); }
+.app__trail ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.app__trail li { position: relative; padding-top: 18px; font: 600 14px/1.2 var(--font-text); color: #06141b; }
+.app__trail li::before { content: ""; position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%; background: #142b30; }
+.app__trail li::after { content: ""; position: absolute; left: 14px; right: 6px; top: 4px; height: 2px; background: #142b30; opacity: .35; }
+.app__trail li:last-child::after { display: none; }
+@media (max-width: 639px) { .app__trail { padding: 14px 16px; } .app__trail li { font-size: 13px; } }
 /* the #1041 row lights at the end of the story (--lit, set by ui.ts) */
 .app .is-row::after { content: ""; position: absolute; inset: 4px -8px; border-radius: 8px; border: 1px solid rgba(20, 43, 48, .35); background: rgba(20, 43, 48, .05); opacity: var(--lit, 0); pointer-events: none; }
 
