@@ -64,7 +64,7 @@ html.js .sys__stage > * { grid-area: 1 / 1; }
 .mail li > span:first-of-type { display: flex; justify-content: space-between; gap: 6px; }
 .mail time { color: #4a5c6a; font-size: 11.5px; }
 .mail .av { grid-row: 1 / span 3; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 12px/1 var(--font-text); font-style: normal; color: #e9ece8; background: linear-gradient(#2e464c, #142b30); }
-.mail li:not(.is-unread) .av { background: linear-gradient(#a9b6b8, #8a999c); }
+
 .mail__s { font-weight: 600; } .mail li:not(.is-unread) .mail__s { font-weight: 500; }
 .mail__p { color: #4a5c6a; font-size: 12px; }
 .mail .is-unread::before { content: ""; position: absolute; left: 3px; top: 50%; width: 3px; height: 22px; margin-top: -11px; border-radius: 2px; background: #142b30; }
@@ -187,7 +187,7 @@ html.js .sys__stage > * { grid-area: 1 / 1; }
    Each keeps a small tilt (CSS rotate, so ui.ts's transform still flies it); ui.ts straightens it as it joins the stack. */
 #system { --bei: #f1e9da; --bei-2: #e7dcc6; --bei-3: #dccfb4; --bei-ink: #2a2113; --bei-mute: #6b5d44; --bei-line: rgba(70, 48, 12, .14); }
 .win, .app { background: var(--bei); color: var(--bei-ink); }
-.win__bar, .app__bar { background: linear-gradient(#f4eddf, var(--bei-2)); border-bottom-color: var(--bei-line); color: #5a4b30; }
+.win__bar, .app__bar { background: linear-gradient(#f4eddf, var(--bei-2)); border-bottom-color: var(--bei-line); color: #3f3220; }
 .win__dots { background: #c9b995; box-shadow: 12px 0 #c9b995, 24px 0 #c9b995 !important; }
 .sys mark { background: rgba(150, 110, 40, .18); }
 .xl__fx, .xl__fx span:first-child, .xl__grid > *, .mail li, .inv__rows span, .app__rows li, .app__card + .app__card, .app__trail { border-color: var(--bei-line); }
@@ -233,3 +233,6 @@ html.js .sys__stage > * { grid-area: 1 / 1; }
 @media (min-width: 640px) and (max-width: 1023px) { .sys__stage, .sys__tools { min-height: 600px; } .win { --w: 44%; } .win--1 { left: 0; top: 2%; } .win--2 { left: 54%; top: 0; } .win--3 { left: 6%; top: 36%; } .win--4 { left: 50%; top: 34%; } .win--5 { left: 24%; top: 68%; } }
 @media (min-width: 1024px) { .sys .t-lead { display: none; } #sys-h { font-size: clamp(34px, 3.4vw, 46px); } }
 @media (max-width: 639px) { .win { rotate: none; } }
+
+.mail li:not(.is-unread) .av { background: #6b5d44; color: #f1e9da; }
+@media (max-width: 639px) { .mail li > span, .note p { white-space: normal; text-overflow: clip; } .note p { line-height: 22px; min-height: 26px; } }

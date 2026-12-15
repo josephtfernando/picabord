@@ -33,7 +33,9 @@ html:not(.js) .proc__you { display: none; }
   html.js #process > .wrap { height: 100%; display: block; }
   html.js .proc__stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 0; padding: calc(var(--nav) + 28px) 0 28px; }
 
-  html.js .proc__head { display: flex; align-items: end; justify-content: space-between; gap: var(--s-7); padding-bottom: var(--s-5); border-bottom: 1px solid var(--hair); }
+  html.js .proc__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; padding-bottom: var(--s-5); }
+  html.js .proc__head h2 { grid-column: 1 / span 6; }
+  html.js .proc__lead { grid-column: 7 / -1; }
   html.js .proc__head h2 { font-size: clamp(24px, 1vw + 14px, 32px); line-height: 1.15; letter-spacing: var(--display-tracking); max-width: 24ch; }
   html.js .proc__lead { font-size: 16px; max-width: 46ch; }
 

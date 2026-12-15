@@ -4,7 +4,6 @@ import { VIEWBOX, pieces } from '../data/mark';
 const mark = `${pieces.left} ${pieces.right} ${pieces.centre}`;
 ---
 <section class="hero hero--mark" aria-labelledby="hero-h">
-  <span class="hero__tone" aria-hidden="true"></span><span class="hero__glow" aria-hidden="true"></span><span class="hero__grain" aria-hidden="true"></span>
   <div class="wrap hero__wrap">
     <div class="hero-text hero__text hero__stack">
       <svg class="hero__mark" viewBox={VIEWBOX} aria-hidden="true" focusable="false"><path d={mark}/></svg>
