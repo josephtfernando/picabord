@@ -3,7 +3,7 @@ import { EMAIL } from '../data/content';
 import { VIEWBOX, pieces } from '../data/mark';
 const mark = `${pieces.left} ${pieces.right} ${pieces.centre}`;
 ---
-<section class="hero hero--mark" aria-labelledby="hero-h">
+<section class="hero hero--mark" aria-labelledby="hero-h" data-enter>
   <div class="wrap hero__wrap">
     <div class="hero-text hero__text hero__stack">
       <svg class="hero__mark" viewBox={VIEWBOX} aria-hidden="true" focusable="false"><path d={mark}/></svg>

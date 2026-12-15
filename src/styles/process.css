@@ -1,14 +1,14 @@
 /* process: its own full-screen petrol ground. Stacked by default (a vertical line, a dot per stage);
    on a wide screen with motion it pins one stage at a time and the engineer's dot runs the line under it (src/scripts/ui.ts). */
 #process {
-  --ink: var(--pb-mist); --muted: rgba(233, 236, 232, .68); --hair: rgba(233, 236, 232, .2);
+  --ink: var(--pb-mist); --muted: rgba(233, 236, 232, .86); --hair: rgba(233, 236, 232, .2);
   height: auto; min-height: 100vh; min-height: 100svh;
   background: var(--pb-petrol); color: var(--ink);
 }
 .proc__stage { position: relative; display: flex; flex-direction: column; gap: var(--s-8); }
 .proc__head { display: grid; gap: var(--s-4); }
 .proc__head h2 { color: var(--ink); }
-.proc__lead { font-size: var(--t-lead); line-height: 1.5; max-width: 44ch; color: var(--muted); }
+.proc__lead { font-size: var(--t-lead); line-height: 1.5; max-width: 44ch; color: var(--ink); }
 
 .proc__list { list-style: none; margin: 0; padding: 0 0 0 44px; position: relative; display: grid; gap: var(--s-8); }
 .proc__list::before { content: ""; position: absolute; left: 7px; top: 12px; bottom: 0; width: 1px; background: var(--hair); }
