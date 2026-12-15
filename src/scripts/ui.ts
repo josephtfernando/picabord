@@ -112,6 +112,7 @@ if (sys && stage) {
   const phone = () => matchMedia('(max-width: 639px)').matches;
   const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
   const sine = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
+  const TILT = [-2.2, 1.6, 2.6, 1.9, -1.6];   // the windows' resting tilt (sys.css)
   const ORDER = [0, 1, 2, 1, 0];   // the outer windows leave first; the middle one arrives last, on top
   let p = reduced ? 1 : 0, goal = p, beat = -1, raf = 0, last = 0, glideRaf = 0, capT = 0, touched = false;
   let deck: { x: number; y: number }[] = [];
@@ -129,12 +130,13 @@ if (sys && stage) {
   };
   const render = () => {
     if (phone()) {
-      [...wins, tools, app, ...parts].forEach((el) => { el.style.transform = ''; el.style.opacity = ''; });
+      [...wins, tools, app, ...parts].forEach((el) => { el.style.transform = ''; el.style.opacity = ''; el.style.rotate = ''; });
       row.style.setProperty('--lit', '1');
     } else {
       wins.forEach((w, i) => {
         const o = ORDER[i] * 0.05, t = seg(0.06 + o, 0.34 + o), d = deck[i] ?? { x: 0, y: 0 };
         w.style.transform = `translate3d(${(d.x * t).toFixed(1)}px, ${(d.y * t).toFixed(1)}px, 0) scale(${(1 - 0.3 * t).toFixed(4)})`;
+        w.style.rotate = `${((1 - t) * TILT[i]).toFixed(2)}deg`;   // straightens as it joins the stack
       });
       tools.style.opacity = String(1 - seg(0.4, 0.52));
       const a = seg(0.48, 0.64);

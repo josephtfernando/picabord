@@ -2,13 +2,13 @@
    timeline over them (transform and opacity only). Without script the two sit one under the other; on a phone
    the switch cross-fades them. The site's flat rule removes shadows, so the depth here is marked !important. */
 #system.sys {
-  --hand: 160px;
+  --hand: 240px;
   --io: cubic-bezier(.45, 0, .25, 1);
   --bg: #142b30; --ink: #e9ece8; --muted: #a9b6b8; --edge: rgba(233, 236, 232, .18);
   --line: rgba(233, 236, 232, .14); --line-strong: rgba(233, 236, 232, .28); --action: #e9ece8; --action-ink: #142b30;
   color: var(--ink);
   /* light in from services, light out into process; the pin lives between the two hand-overs */
-  background: linear-gradient(to bottom, #dfe4e1 0, #1f373d calc(var(--hand) * .7), #142b30 var(--hand), #142b30 calc(100% - var(--hand)), #2e464c calc(100% - var(--hand) * .55), #d0d8d6 100%);
+  background: linear-gradient(to bottom, #dfe4e1 0, #d3dad8 calc(var(--hand) * .12), #b3c0c0 calc(var(--hand) * .28), #7f9296 calc(var(--hand) * .46), #46606a calc(var(--hand) * .66), #223d44 calc(var(--hand) * .86), #142b30 var(--hand), #142b30 100%);
 }
 main > section#system.sys { padding-block: var(--hand); }
 #system .section-head { max-width: 900px; margin-bottom: 0; }
@@ -182,3 +182,54 @@ html.js .sys__stage > * { grid-area: 1 / 1; }
   html.js .sys[data-state="today"] .app, html.js .sys[data-state="with"] .sys__tools { opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 360ms var(--io), transform 360ms var(--io), visibility 0s linear 360ms; }
 }
 @media (max-width: 1023px) { .app { align-self: start; } }
+
+/* ---------------- beige, larger, scattered: the five tools sprawl round the stage like windows left open on a desk.
+   Each keeps a small tilt (CSS rotate, so ui.ts's transform still flies it); ui.ts straightens it as it joins the stack. */
+#system { --bei: #f1e9da; --bei-2: #e7dcc6; --bei-3: #dccfb4; --bei-ink: #2a2113; --bei-mute: #6b5d44; --bei-line: rgba(70, 48, 12, .14); }
+.win, .app { background: var(--bei); color: var(--bei-ink); }
+.win__bar, .app__bar { background: linear-gradient(#f4eddf, var(--bei-2)); border-bottom-color: var(--bei-line); color: #5a4b30; }
+.win__dots { background: #c9b995; box-shadow: 12px 0 #c9b995, 24px 0 #c9b995 !important; }
+.sys mark { background: rgba(150, 110, 40, .18); }
+.xl__fx, .xl__fx span:first-child, .xl__grid > *, .mail li, .inv__rows span, .app__rows li, .app__card + .app__card, .app__trail { border-color: var(--bei-line); }
+.xl__h, .xl__n { background: var(--bei-2); color: var(--bei-mute); }
+.xl__grid .is-sel { background: rgba(150, 110, 40, .1); }
+.xl__n.is-sel { background: rgba(150, 110, 40, .24); color: var(--bei-ink); }
+.xl__grid .is-cell { background: #fbf7ee; outline-color: #3a2c12; }
+.mail time, .mail__p, .bub time, .inv__from, .app .label, .app__rows small, .app__big small, .pa-meta { color: var(--bei-mute); }
+.chat { background: var(--bei-2); }
+.bub { background: #fbf7ee; border-color: var(--bei-line); }
+.bub--me, .mail .av, .app__brand .pmark { background: #2a2113; color: #f1e9da; border-color: #2a2113; }
+.app__brand .pmark { background: none; color: #2a2113; }
+.note { background: linear-gradient(to right, transparent 23px, rgba(150, 70, 40, .35) 23px 24px, transparent 24px), repeating-linear-gradient(to bottom, #f7f0e1 0 25px, rgba(70, 48, 12, .14) 25px 26px); }
+.note p { color: #3a2c12; }
+.app__tabs { background: rgba(70, 48, 12, .08); }
+.app__tabs span { color: var(--bei-mute); }
+.app__tabs .is-on, .key { color: var(--bei-ink); background: linear-gradient(#fbf7ee, var(--bei-2)); border-color: rgba(70, 48, 12, .26); }
+.key--dark { color: #f1e9da; background: linear-gradient(#4a3c22, #2a2113); border-color: #1a140a; }
+.key--ghost { background: transparent; }
+.meter { background: rgba(70, 48, 12, .12); }
+.meter i { background: linear-gradient(#4a3c22, #2a2113); }
+.app__trail li { color: var(--bei-ink); } .app__trail li::before { background: #2a2113; } .app__trail li::after { background: #2a2113; }
+.app__note { color: #4a3c22; }
+
+@media (min-width: 640px) {
+  .sys__stage { flex: 1 1 auto; min-height: 0; }
+  .sys__tools { display: block; position: relative; height: 100%; }
+  .win { position: absolute; width: var(--w, 30%); font-size: 15px; rotate: var(--rot, 0deg); }
+  .win--1 { --w: 31%; --rot: -2.2deg; left: 0; top: 3%; }
+  .win--2 { --w: 29%; --rot: 1.6deg; left: 35%; top: 0%; }
+  .win--3 { --w: 28%; --rot: 2.6deg; left: 70%; top: 7%; }
+  .win--4 { --w: 27%; --rot: 1.9deg; left: 14%; top: 47%; }
+  .win--5 { --w: 29%; --rot: -1.6deg; left: 55%; top: 44%; }
+  .win__bar { height: 38px; padding: 0 14px; } .win__bar b { font-size: 14px; }
+  .xl__grid > *, .mail li { padding-block: 8px; }
+  .mail li { padding: 12px 14px; } .mail__p { font-size: 14px; } .bub { padding: 10px 13px 8px; } .chat { gap: 10px; padding: 14px; }
+  .inv { padding: 14px 16px 16px; gap: 8px; } .inv__no { font-size: 20px; }
+  .note { padding-left: 38px; } .note p { font-size: 16px; }
+  .app { width: min(100%, 1120px); }
+  .app__card { padding: 22px 26px 24px; } .app__rows li { min-height: 52px; font-size: 17px; } .app__big { font-size: 40px; }
+  .app__trail { padding: 16px 26px 22px; } .app__trail li { font-size: 15px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .sys__stage, .sys__tools { min-height: 600px; } .win { --w: 44%; } .win--1 { left: 0; top: 2%; } .win--2 { left: 54%; top: 0; } .win--3 { left: 6%; top: 36%; } .win--4 { left: 50%; top: 34%; } .win--5 { left: 24%; top: 68%; } }
+@media (min-width: 1024px) { .sys .t-lead { display: none; } #sys-h { font-size: clamp(34px, 3.4vw, 46px); } }
+@media (max-width: 639px) { .win { rotate: none; } }
