@@ -1,8 +1,10 @@
-/* process: its own full-screen petrol ground. Stacked by default (a vertical line, a dot per stage);
-   on a wide screen with motion it pins one stage at a time and the engineer's dot runs the line under it (src/scripts/ui.ts). */
+/* process: its own full-screen petrol ground. Stacked by default (a vertical line, a dot per stage, each stage with its own
+   card); on a wide screen with motion it pins, and one object (.proc__object) changes state as the section scrolls: a thread,
+   the written scope, the build, the support card (src/scripts/ui.ts). The cards borrow the Margin look of Systems (sys.css). */
 #process {
-  --ink: var(--pb-mist); --muted: rgba(233, 236, 232, .86); --hair: rgba(233, 236, 232, .2);
-  height: auto; min-height: 100vh; min-height: 100svh;
+  --ink: var(--pb-mist); --muted: rgba(233, 236, 232, .86); --hair: rgba(233, 236, 232, .2); --thread: rgba(233, 236, 232, .45);
+  --pb: var(--s-9);
+  height: auto; min-height: 100vh; min-height: 100svh; padding-bottom: var(--pb);
   background: var(--pb-petrol); color: var(--ink);
 }
 .proc__stage { position: relative; display: flex; flex-direction: column; gap: var(--s-8); }
@@ -11,9 +13,9 @@
 .proc__lead { font-size: var(--t-lead); line-height: 1.5; max-width: 44ch; color: var(--ink); }
 
 .proc__list { list-style: none; margin: 0; padding: 0 0 0 44px; position: relative; display: grid; gap: var(--s-8); }
-.proc__list::before { content: ""; position: absolute; left: 7px; top: 12px; bottom: 0; width: 1px; background: var(--hair); }
+/* the line runs on past the last stage to the section's foot, where #chain picks it up (end of this file) */
+.proc__list::before { content: ""; position: absolute; left: 7px; top: 12px; bottom: calc(-1 * var(--pb)); width: 1px; background: linear-gradient(to bottom, var(--hair), var(--hair) 70%, var(--thread)); }
 .proc__item { position: relative; display: grid; gap: var(--s-4); align-content: start; }
-/* the dot sits on the numeral's 24px line; ui.ts puts the marker on the same spot */
 .proc__item::before { content: ""; position: absolute; left: -42px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--pb-petrol); border: 1px solid rgba(233, 236, 232, .55); }
 .proc__n { font: 500 14px/24px var(--font-text); letter-spacing: .08em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .proc__name { margin: 0; font: 500 clamp(56px, 13vw, 112px)/1 var(--font-display); letter-spacing: -.045em; color: var(--ink); }
@@ -21,72 +23,143 @@
 .proc__out { display: grid; gap: 6px; max-width: 34ch; padding-top: var(--s-3); border-top: 1px solid var(--hair); line-height: 1.45; }
 .proc__out span { font: 600 13px/1.3 var(--font-text); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 
-.proc__rail { display: none; }
-.proc__you { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; }
-.proc__you i { display: block; width: 21px; height: 21px; margin: -10.5px 0 0 -10.5px; border-radius: 50%; background: var(--pb-mist); box-shadow: 0 0 0 5px var(--pb-petrol), 0 0 0 6px rgba(233, 236, 232, .45); }
-.proc__you b { display: none; }
-html:not(.js) .proc__you { display: none; }
+/* the engineer: a small dark round tile with the mark (no photo, no name) */
+.proc__tile { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--pb-ink); border: 1px solid rgba(233, 236, 232, .32); color: var(--pb-mist); }
+.proc__tile .pmark { width: 52%; height: 52%; }
+.proc__who { display: flex; align-items: center; gap: 10px; margin-bottom: var(--s-3); font: 500 14px/1.3 var(--font-text); color: var(--muted); }
 
-/* a wide screen with motion: one 100svh stage held while the section scrolls 5.5 more screens */
+.proc__art { display: block; max-width: 460px; }
+.proc__object, .proc__rail { display: none; }
+/* stacked on a wide screen (short window, reduced motion, no script): each card sits beside its stage */
+@media (min-width: 1024px) {
+  .proc__item { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gutter); }
+  .proc__item > :not(.proc__art) { grid-column: 1; }
+  .proc__art { grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 100%; justify-self: end; }
+}
+
+/* ---------------------------------------------------------------- the object's four states (Margin look) */
+.po { color: var(--m-ink); font: 400 14.5px/1.35 var(--font-text); }
+.po .ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.po i, .po u { font-style: normal; text-decoration: none; }
+.po small { font-size: 12.5px; color: var(--m-soft); }
+.po--card { border-radius: 24px; background: var(--m-frame); }
+.po__in { padding: 20px; display: grid; gap: 14px; align-content: start; }
+
+/* talk: a thread */
+.po-talk__h, .po-plan__h, .po-sup__h { display: flex; align-items: center; gap: 12px; }
+.po-talk__h { justify-content: space-between; }
+:is(.po-talk__h, .po-plan__h, .po-sup__h) b { display: block; font: 600 16px/1.2 var(--font-text); letter-spacing: -.01em; }
+:is(.po-plan__h, .po-sup__h) > span:not(.po-sup__tog) { flex: 1; display: grid; gap: 2px; }
+.po-talk__chat { display: grid; align-content: end; min-height: 180px; gap: 10px; padding: 14px; border-radius: 16px; background: #fff; border: 1px solid var(--m-line); }
+.po-talk__chat .bub { margin: 0; background: var(--m-card); }
+.po-talk__chat .bub--me { background: #222; }
+.po-talk__chat .po-a2, .po-talk__chat .po-a3 { grid-area: 3 / 1; }
+.po-talk__chat .po-a2 { opacity: 0; }
+
+/* plan: the written scope */
+.po-plan .dtile { width: 38px; height: 38px; font-size: 17px; }
+.po-plan__rows { list-style: none; margin: 0; padding: 0 4px; display: grid; border-radius: 16px; background: #fff; border: 1px solid var(--m-line); }
+.po-plan__rows li { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 10px; border-bottom: 1px solid var(--m-line); font-weight: 500; }
+.po-plan__rows li:last-child { border-bottom: 0; }
+.po-plan__rows i { display: grid; color: var(--m-blue); font-size: 18px; }
+.po-plan__stamp { justify-self: end; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--m-blue); color: var(--m-blue); font: 700 13px/1 var(--font-text); letter-spacing: .04em; text-transform: uppercase; rotate: -4deg; }
+.po-plan__stamp .ic { width: 16px; height: 16px; }
+
+/* build: a corner of the same dashboard as Systems */
+.po-build__h { display: flex; align-items: center; justify-content: space-between; }
+.po-build__h b { font: 400 30px/1 var(--font-display); letter-spacing: -.045em; }
+.po-build__h .dpill { color: #157a3f; }
+.po-build__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.po-build .dcard { padding: 14px; border-radius: 18px; will-change: auto; }
+.po-build .dcard__h > span { display: grid; gap: 2px; } .po-build .dcard__h b { font: 500 15px/1.2 var(--font-text); }
+.po-build .dcard__h .rnd { width: 28px; height: 28px; font-size: 13px; }
+.po-bars { display: flex; align-items: flex-end; gap: 5px; height: 150px; margin-top: 14px; }
+.po-bars .bar { transform-origin: 50% 100%; }
+.po-build__list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; }
+.po-build__list li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--m-line); font-size: 13px; }
+.po-build__list li:last-child { border-bottom: 0; }
+.po-build__list .dtile { width: 30px; height: 30px; font-size: 13px; }
+.po-build__list b { font-weight: 600; } .po-build__list small { font-size: 12px; font-weight: 600; }
+
+/* support: the card that is left */
+.po-sup__tog { flex: none; width: 42px; height: 26px; padding: 3px; border-radius: 999px; background: var(--m-green); }
+.po-sup__tog i { display: block; width: 20px; height: 20px; margin-left: 16px; border-radius: 50%; background: #fff; }
+.po-sup__bk { position: relative; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid var(--m-line); font-weight: 500; font-size: 13.5px; }
+.po-sup__bk .ic { color: var(--m-soft); }
+.po-pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--m-green); }
+.po-pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--m-green); opacity: 0; }
+.po-sup__stop { justify-self: stretch; text-align: center; padding: 9px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--m-line); font-weight: 600; font-size: 13.5px; }
+
+/* ---------------------------------------------------------------- a wide screen with motion: one stage held for 5.5 screens */
 @media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
   html.js #process { height: 650vh; height: 650svh; padding: 0; }
   html.js #process > .wrap { height: 100%; display: block; }
   html.js .proc__stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 0; padding: calc(var(--nav) + 28px) 0 28px; }
 
   html.js .proc__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; padding-bottom: var(--s-5); }
-  html.js .proc__head h2 { grid-column: 1 / span 6; }
-  html.js .proc__lead { grid-column: 7 / -1; }
-  html.js .proc__head h2 { font-size: clamp(24px, 1vw + 14px, 32px); line-height: 1.15; letter-spacing: var(--display-tracking); max-width: 24ch; }
-  html.js .proc__lead { font-size: 16px; max-width: 46ch; }
+  html.js .proc__head h2 { grid-column: 1 / span 6; font-size: clamp(24px, 1vw + 14px, 32px); line-height: 1.15; letter-spacing: var(--display-tracking); max-width: 24ch; }
+  html.js .proc__lead { grid-column: 7 / -1; font-size: 16px; max-width: 46ch; }
 
+  html.js .proc__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gutter); min-height: 0; }
   html.js .proc__list { padding: 0; display: grid; align-items: center; gap: 0; }
-  html.js .proc__list::before, html.js .proc__item::before { display: none; }
-  /* all four share one cell; ui.ts sets each one's opacity and --d (its distance from the current stage) */
-  html.js .proc__item { grid-area: 1 / 1; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-5) var(--gutter); align-items: start; }
+  html.js .proc__list::before, html.js .proc__item::before, html.js .proc__art { display: none; }
+  /* the four texts share one cell; ui.ts sets each one's opacity and --d (its distance from the current stage) */
+  html.js .proc__item { grid-area: 1 / 1; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
   html.js .proc__item + .proc__item { opacity: 0; }
-  html.js .proc__n, html.js .proc__name { grid-column: 1 / -1; }
-  html.js .proc__name { font-size: clamp(96px, min(15vw, 24svh), 232px); line-height: 1.02; letter-spacing: -.05em; transform: translate3d(0, calc(var(--d, 0) * -48px), 0); }
+  html.js .proc__name { font-size: clamp(88px, min(12vw, 22svh), 200px); line-height: 1.02; letter-spacing: -.05em; transform: translate3d(0, calc(var(--d, 0) * -48px), 0); }
   html.js .proc__n { transform: translate3d(0, calc(var(--d, 0) * -32px), 0); }
   html.js :is(.proc__plain, .proc__out) { transform: translate3d(0, calc(var(--d, 0) * -96px), 0); }
-  html.js .proc__out { align-self: start; }
 
-  html.js .proc__rail { display: block; position: relative; padding-top: 44px; }
-  html.js .proc__line { position: absolute; left: 12.5%; right: 12.5%; top: 44px; height: 1px; background: var(--hair); }
+  /* the object: a 520 x 440 box scaled to fit (--k, ui.ts); the shell is its one surface and takes each state's size */
+  html.js .proc__object { display: grid; place-items: center; min-height: 0; }
+  .proc__fit { position: relative; width: 520px; height: 440px; flex: none; transform: scale(var(--k, 1)); }
+  .proc__shell { position: absolute; inset: 0; border-radius: 26px; background: var(--m-frame); will-change: transform; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 2px 6px rgba(0, 0, 0, .14), 0 22px 48px -12px rgba(0, 0, 0, .45) !important; }
+  .proc__fit > .po { position: absolute; left: 50%; top: 50%; translate: -50% -50%; will-change: transform, opacity; }
+  .proc__fit > .po + .po { opacity: 0; }
+  /* widths are set; each height is its content's, and ui.ts reads both */
+  .po[data-layer="0"] { width: 440px; } .po[data-layer="1"] { width: 380px; } .po[data-layer="2"] { width: 520px; } .po[data-layer="3"] { width: 360px; }
+
+  /* inside each state, its parts arrive once it holds (.is-at, ui.ts); until then they wait, reset without a transition */
+  .proc__fit > .po:not(.is-at) :is(.po-a1, .po-a2, .po-a3, .po-a4, .po-a5) { opacity: 0; transform: translateY(8px); transition: none; }
+  .proc__fit > .po:not(.is-at) .po-bars .bar { transform: scaleY(.15); transition: none; }
+  .proc__fit > .po:not(.is-at) .po-plan__stamp { transform: scale(1.35); }
+  .proc__fit > .po :is(.po-a1, .po-a2, .po-a3, .po-a4, .po-a5) { transition: opacity 360ms var(--ease-enter) var(--w, 0ms), transform 480ms var(--ease-enter) var(--w, 0ms); }
+  .po-talk .po-a3 { --w: 1500ms; }
+  .po-talk .po-a2 { transition: none; }
+  .is-at .po-talk .po-a2 { animation: po-type 1500ms linear both; }
+  .po-plan .po-a1 { --w: 120ms; } .po-plan .po-a2 { --w: 240ms; } .po-plan .po-a3 { --w: 360ms; } .po-plan .po-a4 { --w: 480ms; } .po-plan .po-a5 { --w: 800ms; }
+  .po-build .po-a2 { --w: 100ms; } .po-build .po-a3 { --w: 400ms; } .po-build .po-a4 { --w: 520ms; } .po-build .po-a5 { --w: 640ms; }
+  .po-bars .bar { transition: transform 700ms var(--ease-enter) calc(150ms + var(--i, 0) * 50ms); }
+  .po-bars .bar:nth-child(2) { --i: 1; } .po-bars .bar:nth-child(3) { --i: 2; } .po-bars .bar:nth-child(4) { --i: 3; } .po-bars .bar:nth-child(5) { --i: 4; } .po-bars .bar:nth-child(6) { --i: 5; } .po-bars .bar:nth-child(7) { --i: 6; }
+  .is-at .po-pulse::after { animation: po-pulse 2.4s var(--ease-enter) 600ms infinite; }
+
+  /* the line: You to the engineer, two nodes; the four stages sit under it as quiet labels */
+  html.js .proc__rail { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 40px auto; column-gap: 20px; align-items: center; padding-top: var(--s-5); position: relative; }
+  html.js .proc__you { position: relative; padding-left: 26px; font: 600 14px/1 var(--font-text); color: var(--ink); }
+  html.js .proc__you::before { content: ""; position: absolute; left: 2px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: var(--pb-mist); }
+  /* from the You node down to the foot of the stage; #chain carries it on */
+  html.js .proc__rail::after { content: ""; position: absolute; left: 7px; top: calc(var(--s-5) + 26px); bottom: -28px; width: 1px; background: var(--thread); }
+  html.js .proc__line { position: relative; height: 1px; background: var(--hair); }
   html.js .proc__line i { position: absolute; inset: 0; background: var(--pb-mist); transform-origin: 0 50%; transform: scaleX(0); }
-  html.js .proc__ticks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  html.js .proc__tick { position: relative; min-height: 44px; padding: 16px 8px 0; border: 0; background: none; cursor: pointer; font: 500 15px/1.2 var(--font-text); color: var(--muted); transition: color 400ms var(--ease); }
-  html.js .proc__tick::before { content: ""; position: absolute; left: 50%; top: -5px; width: 9px; height: 9px; margin-left: -5px; border-radius: 50%; background: var(--pb-petrol); border: 1px solid rgba(233, 236, 232, .55); }
+  html.js .proc__eng { display: flex; align-items: center; gap: 12px; }
+  html.js .proc__eng .proc__tile { width: 40px; height: 40px; }
+  .proc__said { display: grid; justify-items: end; gap: 3px; font: 600 14px/1.2 var(--font-text); color: var(--ink); }
+  .proc__said small { grid-area: 2 / 1; font: 500 13px/1.2 var(--font-text); color: var(--muted); white-space: nowrap; opacity: 0; transition: opacity 180ms var(--ease); }
+  .proc__said small.is-on { opacity: 1; transition: opacity 260ms var(--ease) 120ms; }
+  html.js .proc__ticks { grid-column: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html.js .proc__tick { min-height: 44px; padding: 4px 8px 0; border: 0; background: none; cursor: pointer; font: 500 14px/1.2 var(--font-text); color: var(--muted); transition: color 300ms var(--ease); }
   html.js .proc__tick:hover, html.js .proc__tick[aria-current] { color: var(--ink); }
-  html.js .proc__tick:focus-visible { outline: 2px solid var(--pb-mist); outline-offset: 4px; border-radius: 4px; }
-  html.js .proc__you b { display: block; position: absolute; left: 0; bottom: 24px; translate: -50% 0; white-space: nowrap; font: 600 13px/1 var(--font-text); letter-spacing: .02em; color: var(--ink); }
+  html.js .proc__tick[aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  html.js .proc__tick:focus-visible { outline: 2px solid var(--pb-mist); outline-offset: 2px; border-radius: 4px; }
 }
+@keyframes po-type { 0%, 20% { opacity: 0; } 30%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes po-pulse { 0% { opacity: .5; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(3); } }
 
-/* a piece of real UI per stage: a pale card on the petrol ground */
-.proc__art { display: block; max-width: 420px; padding: var(--s-4); border-radius: 14px; background: var(--pb-mist); color: var(--pb-ink); font-size: 15px; line-height: 1.4; }
-.proc__art ul { list-style: none; margin: 0; padding: 0; display: grid; }
-.pa-b { max-width: 90%; padding: 9px 12px; margin: 0 0 8px; border-radius: 12px 12px 12px 4px; background: #fff; border: 1px solid rgba(6, 20, 27, .1); }
-.pa-b--me { margin-left: auto; border-radius: 12px 12px 4px 12px; background: var(--pb-petrol); border-color: var(--pb-petrol); color: var(--pb-mist); }
-.pa-meta { font-size: 13px; color: #4a5c6a; text-align: right; }
-.pa-scope li, .pa-build li { display: flex; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid rgba(6, 20, 27, .1); }
-.pa-scope li:last-child, .pa-build li:last-child { border-bottom: 0; }
-.pa-scope i, .pa-build i { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--pb-petrol); }
-.pa-scope i::after, .pa-build .is-done i::after { content: ""; display: block; width: 5px; height: 8px; margin: 2px 0 0 5.5px; border: solid var(--pb-mist); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(.85); }
-.pa-build li b { margin-left: auto; font-weight: 600; font-size: 13px; color: #4a5c6a; }
-.pa-build li:not(.is-done) i { background: none; border: 1.5px solid var(--pb-petrol); }
-.pa-sup { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; }
-.pa-sup p { font-weight: 600; }
-.pa-sup small { grid-column: 1 / -1; color: #4a5c6a; font-size: 14px; }
-.pa-tog { width: 40px; height: 24px; padding: 3px; border-radius: 999px; background: var(--pb-petrol); }
-.pa-tog i { display: block; width: 18px; height: 18px; margin-left: 16px; border-radius: 50%; background: var(--pb-mist); }
-.pa-stop { grid-column: 1 / -1; justify-self: stretch; text-align: center; margin-top: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(6, 20, 27, .25); font-weight: 600; font-size: 14px; }
-@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
-  html.js .proc__art { grid-column: 2; grid-row: 1 / span 4; align-self: center; justify-self: end; width: min(100%, 400px); transform: translate3d(0, calc(var(--d, 0) * -64px), 0); }
-  html.js .proc__name { font-size: clamp(88px, min(12vw, 22svh), 200px); grid-column: 1; }
-  html.js .proc__n { grid-column: 1; }
-  html.js :is(.proc__plain, .proc__out) { grid-column: 1; }
-}
-
-/* the way out: petrol eases into the chain's light ground over the chain's first 260px, so there is no seam */
+/* the way out: petrol eases into the chain's light ground over the chain's first 260px, and the thread from "You" runs on
+   down to the chain's heading, so the comparison reads as the same line */
 #chain { position: relative; padding-top: calc(var(--padt, 120px) + 100px); }
 #chain::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 260px; pointer-events: none; background: linear-gradient(to bottom, rgba(20,43,48,1) 0, rgba(20,43,48,.9) 12%, rgba(20,43,48,.7) 28%, rgba(20,43,48,.45) 46%, rgba(20,43,48,.22) 64%, rgba(20,43,48,.08) 82%, rgba(20,43,48,0) 100%); }
-#chain > .wrap { position: relative; }
+/* the chain starts at its top, not centred, so the thread always lands just above its heading */
+#chain > .wrap { position: relative; justify-content: flex-start; }
+#chain > .wrap::before { content: ""; position: absolute; left: 7px; top: calc(-1 * (var(--padt, 120px) + 100px)); height: calc(var(--padt, 120px) + 100px - 28px); width: 1px; background: linear-gradient(to bottom, var(--thread, rgba(233, 236, 232, .45)), rgba(6, 20, 27, .45)); }
+#chain > .wrap::after { content: ""; position: absolute; left: 3px; top: -28px; width: 9px; height: 9px; border-radius: 50%; background: var(--pb-ink); }

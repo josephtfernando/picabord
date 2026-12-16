@@ -230,35 +230,51 @@ if (sys && stage) {
   addEventListener('scroll', onScroll, { passive: true });
 }
 
-/* process: where it pins (src/styles/process.css), one stage at a time on a full screen and the engineer's dot runs the
-   line under it; elsewhere the four are stacked and the dot runs the vertical line. f (0..3) eases after the scroll. */
+/* process: where it pins (src/styles/process.css), one object holds the middle of the screen and changes state as the
+   section scrolls (a thread, the written scope, the build, the support card); the four texts change beside it.
+   f (0..3) eases after the scroll. Elsewhere the four stages are stacked, each with its own card, and nothing moves. */
 const proc = $('#process'), procStage = $('[data-proc]');
 if (proc && procStage) {
   const items = $$('[data-stage]', proc), ticks = $$<HTMLButtonElement>('[data-go]', proc);
-  const line = $('[data-line]', proc)!, fill = $('[data-fill]', proc)!, you = $('[data-you]', proc)!;
+  const fill = $('[data-fill]', proc)!, obj = $('[data-object]', proc)!, fit = $('[data-fit]', proc)!, shell = $('[data-shell]', proc)!;
+  const layers = $$('[data-layer]', proc), said = $$('[data-status]', proc);
   const story = matchMedia('(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
-  let f = 0, goal = 0, raf = 0, on = -1, lx = 0, lw = 0, ly = 0, vx = 0, dots: number[] = [];
+  const ease = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
+  let f = 0, goal = 0, raf = 0, on = -1, seen = false, W = 1, H = 1, sz: number[][] = [];
   const measure = () => {
-    const s = procStage.getBoundingClientRect(), l = line.getBoundingClientRect();
-    lx = l.left - s.left; lw = l.width; ly = l.top - s.top;
-    // the stacked line and dots sit 7.5px into the list and 12px down each stage (process.css)
-    vx = items[0].parentElement!.getBoundingClientRect().left - s.left + 7.5;
-    dots = items.map((it) => it.getBoundingClientRect().top - s.top + 12);
+    if (!story.matches) return;
+    W = fit.offsetWidth; H = fit.offsetHeight;
+    sz = layers.map((l) => [l.offsetWidth, l.offsetHeight]);
+    const r = obj.getBoundingClientRect();
+    fit.style.setProperty('--k', Math.min(1, r.width / W, r.height / H).toFixed(4));
   };
   const render = () => {
     const pin = story.matches;
     items.forEach((it, i) => {
-      const d = f - i;   // held while within .15 of its stage, gone by .47: two stages never show at once
+      const d = f - i;   // held while within .12 of its stage, gone by .5: two texts never show at once
       it.style.opacity = pin ? String(clamp(1 - (Math.abs(d) - 0.12) / 0.38)) : '';
       it.style.setProperty('--d', pin ? d.toFixed(4) : '0');
     });
-    const i = Math.min(2, Math.floor(f));
-    you.style.transform = pin ? `translate(${lx + (lw * f) / 3}px, ${ly}px)` : `translate(${vx}px, ${lerp(dots[i], dots[i + 1], f - i)}px)`;
+    if (pin && sz.length) {
+      // the shell takes the size between the two states and each state rides it: the thread shrinks into the scope,
+      // the scope grows into the build, the build shrinks into the support card. One state is gone just as the next arrives, so their texts never cross.
+      const i = Math.min(2, Math.floor(f)), t = ease(f - i);
+      const w = lerp(sz[i][0], sz[i + 1][0], t), h = lerp(sz[i][1], sz[i + 1][1], t);
+      shell.style.transform = `scale(${(w / W).toFixed(4)}, ${(h / H).toFixed(4)})`;
+      layers.forEach((l, j) => {
+        const a = Math.abs(f - j);
+        l.style.opacity = String(clamp(1 - (a - 0.12) / 0.38));
+        l.style.transform = `scale(${Math.min(w / sz[j][0], h / sz[j][1]).toFixed(4)})`;
+        // its parts arrive once it holds the stage in view, and reset once it is gone
+        if (seen && a < 0.25) l.classList.add('is-at'); else if (!seen || a > 0.55) l.classList.remove('is-at');
+      });
+    }
     fill.style.transform = `scaleX(${f / 3})`;
     const k = Math.round(f);
     if (k !== on) {
       on = k;
       ticks.forEach((t, j) => (j === k ? t.setAttribute('aria-current', 'step') : t.removeAttribute('aria-current')));
+      said.forEach((s, j) => s.classList.toggle('is-on', j === k));
     }
   };
   // Lenis eases the scroll; this eases the stage after it (time-based, ~170ms) so a stage change never snaps
@@ -272,15 +288,11 @@ if (proc && procStage) {
     raf = f === goal ? (lastT = 0) : requestAnimationFrame(loop);
   };
   const tick = () => {
-    if (reduced) { render(); return; }   // at rest: everything stacked, the dot on the first stage
-    if (story.matches) {                  // each stage holds for the outer 20% of its third, moves in the middle 60%
-      const r = progress(proc) * 3, i = Math.min(2, Math.floor(r));
-      goal = i + clamp((r - i - 0.2) / 0.6);
-    }
-    else {                                // stacked: the stage nearest the middle of the screen
-      const c = innerHeight * 0.55, t0 = items[0].getBoundingClientRect().top, t3 = items[3].getBoundingClientRect().top;
-      goal = clamp((c - t0) / Math.max(1, t3 - t0)) * 3;
-    }
+    if (!story.matches) return;
+    // each stage holds for the outer 20% of its third and moves in the middle 60%
+    const r = progress(proc) * 3, i = Math.min(2, Math.floor(r)), b = proc.getBoundingClientRect();
+    goal = i + clamp((r - i - 0.2) / 0.6);
+    seen = b.top < innerHeight * 0.4 && b.bottom > innerHeight * 0.6;
     if (!raf) raf = requestAnimationFrame(loop);
   };
   ticks.forEach((t, i) => t.addEventListener('click', () => {
@@ -288,13 +300,16 @@ if (proc && procStage) {
     const y = top + ((proc.offsetHeight - innerHeight) * i) / 3;
     if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: 'smooth' });
   }));
-  const refit = () => { measure(); tick(); };
+  const refit = () => {
+    measure(); tick();
+    if (!story.matches) { f = goal = 0; render(); }
+  };
   addEventListener('resize', refit);
   story.addEventListener('change', refit);
   document.fonts?.ready.then(refit);
   addEventListener('scroll', tick, { passive: true });
   measure();
-  if (!reduced) { tick(); f = goal; }   // start where the page loaded, without a run-in
+  tick(); f = goal;   // start where the page loaded, without a run-in
   render();
 }
 

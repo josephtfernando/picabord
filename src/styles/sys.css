@@ -45,8 +45,8 @@ html.js .sys__stage > * { grid-area: 1 / 1; }
 
 /* ================================================================ the Margin look
    Soft grey frame, white-ish cards with a hairline and big radii, pill chips, round icon tiles, hatched blue
-   and rose bars, one gradient card. Every window and the dashboard share these tokens. */
-#system {
+   and rose bars, one gradient card. Every window and the dashboard share these tokens (and Process's object, process.css). */
+#system, #process {
   --m-frame: #f3f3f3; --m-card: #fafafa; --m-line: #e7e7e7; --m-ink: #151515; --m-mute: #8a8a8a; --m-soft: #5f5f5f;
   --m-blue: #1d4ee0; --m-rose: #e0447f; --m-green: #1c9b52; --m-amber: #f08a2c;
   --m-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 2px 6px rgba(0, 0, 0, .12), 0 18px 40px -10px rgba(0, 0, 0, .35), 0 44px 90px -28px rgba(0, 0, 0, .5);

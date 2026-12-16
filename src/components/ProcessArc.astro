@@ -1,13 +1,62 @@
 ---
 import { steps } from '../data/content';
+import Mark from './Mark.astro';
 import '../styles/process.css';
 const n = steps.length;
-// one small piece of real UI per stage: the thing you hold at the end of it
+// 24px line icons in one stroke, as in the Systems dashboard (SystemSwitch.astro)
+const ic = {
+  check: 'M12 21a9 9 0 100-18 9 9 0 000 18zM8 12l3 3 5-6',
+  loop: 'M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2M20 4v5h-5M4 20v-5h5',
+  doc: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',
+  dots: 'M6 12h.01M12 12h.01M18 12h.01',
+  db: 'M12 8c4.4 0 8-1.3 8-3s-3.6-3-8-3-8 1.3-8 3 3.6 3 8 3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+};
+const I = (k: keyof typeof ic) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ic[k]}"/></svg>`;
+const bars = [38, 52, 46, 64, 58, 72, 80];
+// what the engineer is doing at each stage (the line under the pinned stage shows one at a time)
+const status = ['replying…', 'sent scope', 'shipped Orders screen', 'backups ran'];
+// the one object, in four states: a thread, the written scope it becomes, the build, then the support card
 const art = [
-  `<div class="pa-msg" aria-hidden="true"><p class="pa-b">We keep re-typing orders into three places.</p><p class="pa-b pa-b--me">Which tools do they live in today?</p><p class="pa-meta">Reply from your engineer</p></div>`,
-  `<ul class="pa-scope" aria-hidden="true"><li><i></i>Scope, in writing</li><li><i></i>Deliverables listed</li><li><i></i>One fixed price</li><li><i></i>Dates you can hold us to</li></ul>`,
-  `<ul class="pa-build" aria-hidden="true"><li class="is-done"><i></i>Orders screen<b>Shown</b></li><li class="is-done"><i></i>Stock levels<b>Shown</b></li><li><i></i>Billing<b>This week</b></li></ul>`,
-  `<div class="pa-sup" aria-hidden="true"><p>Monthly support</p><span class="pa-tog"><i></i></span><small>Backups, fixes, improvements</small><b class="pa-stop">Stop any time</b></div>`,
+  `<div class="po__in po-talk">
+    <p class="po-talk__h"><b>You and your engineer</b><small>Picabord</small></p>
+    <div class="po-talk__chat">
+      <p class="bub bub--me po-a1">We keep re-typing orders into three places.</p>
+      <p class="bub bub--typing po-a2"><i></i><i></i><i></i></p>
+      <p class="bub po-a3">Which tools do they live in today?</p>
+    </div>
+  </div>`,
+  `<div class="po__in po-plan">
+    <p class="po-plan__h"><i class="dtile dtile--grey">${I('doc')}</i><span><b>Scope of work</b><small>Written before work starts</small></span></p>
+    <ul class="po-plan__rows">
+      <li class="po-a1"><i>${I('check')}</i>Scope, in writing</li>
+      <li class="po-a2"><i>${I('check')}</i>Deliverables listed</li>
+      <li class="po-a3"><i>${I('check')}</i>One fixed price</li>
+      <li class="po-a4"><i>${I('check')}</i>Dates you can hold us to</li>
+    </ul>
+    <p class="po-plan__stamp po-a5">${I('check')}Fixed price</p>
+  </div>`,
+  `<div class="po__in po-build">
+    <p class="po-build__h"><b>Orders</b><span class="dpill">${I('check')}Working build</span></p>
+    <div class="po-build__grid">
+      <div class="dcard po-a1">
+        <p class="dcard__h"><span><b>Orders entered</b><small>Typed in once</small></span><i class="rnd">${I('dots')}</i></p>
+        <div class="po-bars">${bars.map((v, i) => `<i class="${i === bars.length - 1 ? 'bar bar--now' : 'bar hatch hatch--blue'}" style="--h:${v}%"></i>`).join('')}</div>
+      </div>
+      <div class="dcard po-a2">
+        <p class="dcard__h"><span><b>This build</b><small>Shown to you as it goes</small></span></p>
+        <ul class="po-build__list">
+          <li class="po-a3"><i class="dtile dtile--blue">${I('check')}</i><b>Orders screen</b><small>Shown</small></li>
+          <li class="po-a4"><i class="dtile dtile--blue">${I('check')}</i><b>Stock levels</b><small>Shown</small></li>
+          <li class="po-a5"><i class="dtile dtile--grey">${I('loop')}</i><b>Billing</b><small>This week</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>`,
+  `<div class="po__in po-sup">
+    <p class="po-sup__h"><i class="dtile dtile--grey">${I('loop')}</i><span><b>Monthly support</b><small>Backups, fixes, improvements</small></span><span class="po-sup__tog"><i></i></span></p>
+    <p class="po-sup__bk"><i class="po-pulse"></i>${I('db')}Backup done</p>
+    <p class="po-sup__stop">Stop any time</p>
+  </div>`,
 ];
 ---
 <section class="section proc" id="process" aria-labelledby="proc-h">
@@ -17,26 +66,41 @@ const art = [
         <h2 id="proc-h" data-rv>A direct line to the engineer doing the work.</h2>
         <p class="proc__lead" data-rv style="--rv:1">The person who answers your first message plans the work, writes the code and answers your questions.</p>
       </div>
-      <ol class="proc__list">
-        {steps.map((s, i) => (
-          <li class="proc__item" id={`proc-${i}`} data-stage={i}>
-            <p class="proc__n" aria-hidden="true">{String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</p>
-            <h3 class="proc__name">{s.name}</h3>
-            <p class="proc__plain">{s.plain}</p>
-            <p class="proc__out"><span>Output</span>{s.out}</p>
-            <div class="proc__art" set:html={art[i]} />
-          </li>
-        ))}
-      </ol>
+      <div class="proc__body">
+        <ol class="proc__list">
+          {steps.map((s, i) => (
+            <li class="proc__item" id={`proc-${i}`} data-stage={i}>
+              <p class="proc__n" aria-hidden="true">{String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</p>
+              <h3 class="proc__name">{s.name}</h3>
+              <p class="proc__plain">{s.plain}</p>
+              <p class="proc__out"><span>Output</span>{s.out}</p>
+              <div class="proc__art" aria-hidden="true">
+                <p class="proc__who"><span class="proc__tile"><Mark /></span>Your engineer · {status[i]}</p>
+                <div class="po po--card" set:html={art[i]} />
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="proc__object" data-object aria-hidden="true">
+          <div class="proc__fit" data-fit>
+            <i class="proc__shell" data-shell></i>
+            {art.map((a, i) => <div class="po" data-layer={i} set:html={a} />)}
+          </div>
+        </div>
+      </div>
       <div class="proc__rail">
-        <div class="proc__line" data-line aria-hidden="true"><i data-fill></i></div>
+        <p class="proc__you" aria-hidden="true">You</p>
+        <div class="proc__line" aria-hidden="true"><i data-fill></i></div>
+        <p class="proc__eng" aria-hidden="true">
+          <span class="proc__said"><b>Engineer</b>{status.map((t, i) => <small data-status={i} class={i === 0 ? 'is-on' : undefined}>{t}</small>)}</span>
+          <span class="proc__tile"><Mark /></span>
+        </p>
         <div class="proc__ticks" role="group" aria-label="Go to a stage">
           {steps.map((s, i) => (
             <button type="button" class="proc__tick" data-go={i} aria-controls={`proc-${i}`} aria-current={i === 0 ? 'step' : undefined}>{s.name}</button>
           ))}
         </div>
       </div>
-      <div class="proc__you" data-you aria-hidden="true"><i></i><b>Your engineer</b></div>
     </div>
   </div>
 </section>
