@@ -87,16 +87,11 @@ main > section.section > .wrap { justify-content: center; }
 .hero--mark .btn--secondary:hover { background: rgba(233,236,232,.1); }
 @media (max-width: 639px) { .hero--mark .btn-row .btn { width: 100%; } .hero__mark { width: 96px; } .hero--mark h1 { font-size: 40px; } .hero__lead { font-size: 18px; } }
 @media (prefers-reduced-motion: no-preference) {
-  html.js:not(.hero-go) :is(.hero__mark, .hero__pill, .hero--mark h1 .ln > span, .hero__lead, .hero--mark .btn-row) { visibility: hidden; }
-  .hero__mark { animation: fade8 700ms var(--ease-enter) both; }
+  /* the entrance is motion.js's alone (word masks, then lead and buttons); a second CSS entrance here played the headline twice */
   .hero--mark::after { will-change: transform; animation: glowflow 16s ease-in-out 2.4s infinite alternate paused; }
   .hero--mark.is-live::after { animation-play-state: running; }
   .hero--mark h1 .ln { overflow: clip; padding-bottom: .08em; margin-bottom: -.08em; }
-  .hero--mark h1 .ln > span { animation: rise 900ms var(--ease-enter) both; }
-  .hero--mark h1 .ln:nth-child(1) > span { animation-delay: 650ms; }
-  .hero--mark h1 .ln:nth-child(2) > span { animation-delay: 800ms; }
-  .hero__pill { animation: fade 700ms var(--ease) 450ms both; }
-  .hero__lead, .hero--mark .btn-row { animation: fade 800ms var(--ease) 1050ms both; }
+}
 }
 @keyframes fade8 { from { opacity: 0; transform: translateY(8px); } }
 @keyframes glowflow { from { transform: translateX(-5%) scaleX(1); } to { transform: translateX(5%) scaleX(1.1); } }
