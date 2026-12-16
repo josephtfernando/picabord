@@ -1,3 +1,4 @@
+import { lenis } from './lenis';
 // Small vanilla layer. The menu, phone bar, form checks and the dealt moment come from /assets/system.js.
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
@@ -114,7 +115,7 @@ if (sys && stage) {
   const sine = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
   const TILT = [-2.2, 1.6, 2.6, 1.9, -1.6];   // the windows' resting tilt (sys.css)
   const ORDER = [0, 1, 2, 1, 0];   // the outer windows leave first; the middle one arrives last, on top
-  let p = reduced ? 1 : 0, goal = p, beat = -1, raf = 0, last = 0, glideRaf = 0, capT = 0, touched = false;
+  let p = reduced ? 1 : 0, goal = p, beat = -1, raf = 0, last = 0, capT = 0, touched = false;
   let deck: { x: number; y: number }[] = [];
   const seg = (a: number, b: number) => io(clamp((p - a) / (b - a)));
   const say = (b: number) => {
@@ -143,11 +144,11 @@ if (sys && stage) {
       app.style.opacity = String(a);
       app.style.transform = `translate3d(0, ${(28 * (1 - a)).toFixed(1)}px, 0) scale(${(0.97 + 0.03 * a).toFixed(4)})`;
       parts.forEach((el, k) => {
-        const t = seg(0.56 + k * 0.06, 0.72 + k * 0.06);
+        const t = seg(0.56 + k * 0.04, 0.72 + k * 0.04);
         el.style.opacity = String(t);
         el.style.transform = `translate3d(0, ${(14 * (1 - t)).toFixed(1)}px, 0)`;
       });
-      row.style.setProperty('--lit', seg(0.86, 0.96).toFixed(3));
+      row.style.setProperty('--lit', seg(0.88, 0.98).toFixed(3));
     }
     const b = p < 0.38 ? 0 : p < 0.72 ? 1 : 2;
     if (b !== beat) say(b);
@@ -160,7 +161,13 @@ if (sys && stage) {
     }
   };
   // where the stack forms: the system's centre, each window a little lower than the last
+  // the dashboard is drawn at 1030 x 732 and scaled to fit the stage (--k, sys.css); a phone lays it out fluidly instead
+  const fit = () => {
+    const r = stage.getBoundingClientRect();
+    stage.style.setProperty('--k', phone() ? '1' : clamp(Math.min(r.width / 1030, r.height / 732) * 0.98, 0.3, 1.3).toFixed(4));
+  };
   const measure = () => {
+    fit();
     if (phone()) return render();
     wins.forEach((w) => { w.style.transform = 'none'; });
     app.style.transform = 'none';
@@ -182,7 +189,8 @@ if (sys && stage) {
     raf = p === goal ? 0 : requestAnimationFrame(loop);
   };
   const follow = () => { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } };
-  const onScroll = () => { if (pinSys()) { goal = target(); follow(); } };
+  // Lenis already eases the scroll, so with it p follows the scroll one-to-one (a second lerp would lag behind it)
+  const onScroll = () => { if (!pinSys()) return; goal = target(); if (lenis) { p = goal; render(); } else follow(); };
   // anywhere else: the switch plays the timeline
   const play = (to: number) => {
     cancelAnimationFrame(raf); raf = 0;
@@ -195,19 +203,12 @@ if (sys && stage) {
     };
     raf = requestAnimationFrame(step);
   };
-  // pinned: the switch glides the page to that end of the story over 1.6s; a wheel, touch or key takes over
-  const stop = () => { cancelAnimationFrame(glideRaf); removeEventListener('wheel', stop); removeEventListener('touchstart', stop); removeEventListener('keydown', stop); };
+  // pinned: the switch glides the page to that end of the story over 1.6s (Lenis stops it when the visitor scrolls)
   const glide = (to: number) => {
-    stop();
     const top = track.getBoundingClientRect().top + scrollY, span = track.offsetHeight - innerHeight;
-    const y0 = scrollY, y1 = top + span * (0.06 + 0.86 * to) + (to ? 2 : -2), t0 = performance.now();
-    addEventListener('wheel', stop, { passive: true }); addEventListener('touchstart', stop, { passive: true }); addEventListener('keydown', stop);
-    const step = (now: number) => {
-      const k = clamp((now - t0) / 1600);
-      scrollTo({ top: y0 + (y1 - y0) * sine(k), behavior: 'instant' as ScrollBehavior });
-      if (k < 1) glideRaf = requestAnimationFrame(step); else stop();
-    };
-    glideRaf = requestAnimationFrame(step);
+    const y = top + span * (0.06 + 0.86 * to) + (to ? 2 : -2);
+    if (lenis) lenis.scrollTo(y, { duration: 1.6, easing: sine });
+    else scrollTo({ top: y, behavior: 'smooth' });
   };
   btns.forEach((b) => b.addEventListener('click', () => {
     touched = true;
@@ -276,11 +277,12 @@ if (proc && procStage) {
       const c = innerHeight * 0.55, t0 = items[0].getBoundingClientRect().top, t3 = items[3].getBoundingClientRect().top;
       goal = clamp((c - t0) / Math.max(1, t3 - t0)) * 3;
     }
-    if (!raf) raf = requestAnimationFrame(loop);
+    if (lenis) { f = goal; render(); } else if (!raf) raf = requestAnimationFrame(loop);
   };
   ticks.forEach((t, i) => t.addEventListener('click', () => {
     const top = proc.getBoundingClientRect().top + scrollY;
-    scrollTo({ top: top + ((proc.offsetHeight - innerHeight) * i) / 3, behavior: 'smooth' });
+    const y = top + ((proc.offsetHeight - innerHeight) * i) / 3;
+    if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: 'smooth' });
   }));
   const refit = () => { measure(); tick(); };
   addEventListener('resize', refit);
