@@ -237,7 +237,7 @@ html.js .sys__stage > * { grid-area: 1 / 1; }
 @media (min-width: 1024px) {
   .sys__top { align-items: stretch; gap: var(--s-3); }
   .sys__ctl { align-self: center; }
-  .sys__intro { justify-self: center; text-align: center; }
+  .sys__intro { margin-inline: auto; text-align: center; }
   #sys-h { font-size: clamp(30px, 2.8vw, 42px); white-space: nowrap; }
   #system .pin { padding-top: calc(var(--nav) + 32px) !important; padding-bottom: 28px !important; }
 }

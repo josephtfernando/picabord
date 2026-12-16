@@ -1,0 +1,53 @@
+/* nav: a floating glass pill. Frosted over whatever is behind it, light over light grounds and dark over dark ones
+   (nav.ts sets data-tone), a soft pill that glides to the section you are in, tucked away on the way down and back on
+   the way up. The glass is a ::before, not the bar itself: a backdrop-filter on the bar would make the open menu
+   sheet (position: fixed inside it) size itself to the pill. */
+html .nav { background: none; border: 0; height: var(--nav); pointer-events: none; transition: translate 380ms var(--ease-enter, cubic-bezier(.22, 1, .36, 1)); }
+html .nav[data-hidden] { translate: 0 -120%; }
+html .nav .nav__bar { pointer-events: auto; position: relative; width: min(100% - 24px, 1180px); margin: 8px auto 0; height: 56px; padding: 0 8px 0 20px; gap: var(--s-6); }
+html .nav .nav__bar::before { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: 0 8px 28px -12px var(--glass-shadow) !important; }
+html .nav .nav__bar > * { position: relative; z-index: 1; }
+@supports not (backdrop-filter: blur(1px)) { html .nav .nav__bar::before { background: var(--glass-solid); } }
+
+/* tones */
+html .nav { --glass: rgba(233, 236, 232, .62); --glass-solid: #e9ece8; --glass-edge: rgba(6, 20, 27, .1); --glass-shadow: rgba(6, 20, 27, .35); --glide: rgba(20, 43, 48, .1); --glide-h: rgba(20, 43, 48, .06); }
+html .nav[data-tone="light"]:not(.is-open) { --ink: #06141b; --muted: #4a5c6a; --line: rgba(6, 20, 27, .12); --line-strong: rgba(6, 20, 27, .3); --action: #142b30; --action-ink: #e9ece8; --accent: #142b30; }
+html .nav[data-tone="dark"], html .nav.is-open { --glass: rgba(20, 43, 48, .5); --glass-solid: #142b30; --glass-edge: rgba(233, 236, 232, .16); --glass-shadow: rgba(0, 0, 0, .55); --glide: rgba(233, 236, 232, .14); --glide-h: rgba(233, 236, 232, .08); }
+html .nav[data-tone="dark"]:not(.is-open), html .nav.is-open { --ink: #e9ece8; --muted: #a9b6b8; --line: rgba(233, 236, 232, .18); --line-strong: rgba(233, 236, 232, .4); --action: #e9ece8; --action-ink: #142b30; --accent: #e9ece8; }
+html .nav .nav__logo .plogo__name, html .nav .plogo { color: var(--ink); }
+
+/* the links: centred in the pill, a soft pill glides behind the current section's */
+@media (min-width: 1024px) {
+  html .nav .nav__links { position: relative; flex: 1; justify-content: center; align-self: center; gap: 2px; height: 36px; }
+  html .nav .nav__item { height: 36px; }
+  html .nav .nav__link { height: 36px; padding: 0 16px; border-radius: 999px; font-size: 15px; }
+  html .nav .nav__link::before, html .nav .nav__link::after { display: none; }
+  html .nav .nav__link:hover { background: var(--glide-h); }
+  html .nav .nav__actions .nav__link { padding: 0 14px; }
+  html .nav .nav__actions .btn { height: 40px; border-radius: 999px; padding-inline: 20px; font-size: 15px; }
+  .nav__glide { position: absolute; left: 0; top: 0; z-index: 0; height: 36px; width: var(--w, 0); border-radius: 999px; background: var(--glide); pointer-events: none; opacity: 0; transform: translateX(var(--x, 0)); transition: transform 460ms cubic-bezier(.45, 0, .25, 1), width 460ms cubic-bezier(.45, 0, .25, 1), opacity 240ms; }
+  .nav__glide.is-on { opacity: 1; }
+  html .nav .nav__link[aria-current="location"] { font-weight: 600; }
+}
+
+/* below 1024: the same pill with a menu button; the sheet is frosted too and its words arrive one by one, with the email and the button at the foot */
+@media (max-width: 1023px) {
+  html .nav .nav__bar { width: calc(100% - 16px); margin-top: 8px; height: 52px; padding: 0 6px 0 16px; }
+  html .nav .nav__toggle { width: 40px; height: 40px; border-radius: 999px; }
+  html .nav.is-open .nav__links { top: 0; padding: calc(var(--nav) + 28px) var(--gut) 200px; background: rgba(12, 29, 33, .78); -webkit-backdrop-filter: blur(28px) saturate(1.3); backdrop-filter: blur(28px) saturate(1.3); z-index: 0; pointer-events: auto; }
+  html .nav.is-open .nav__bar { z-index: 2; }
+  html .nav.is-open .nav__bar::before { z-index: 1; }   /* the pill stays visible above the sheet */
+  html .nav.is-open .nav__item { animation: nav-in 480ms cubic-bezier(.22, 1, .36, 1) both; }
+  html .nav.is-open .nav__item:nth-child(1) { animation-delay: 60ms; } html .nav.is-open .nav__item:nth-child(2) { animation-delay: 110ms; }
+  html .nav.is-open .nav__item:nth-child(3) { animation-delay: 160ms; } html .nav.is-open .nav__item:nth-child(4) { animation-delay: 210ms; }
+  html .nav.is-open .nav__actions { display: flex; position: fixed; left: var(--gut); right: var(--gut); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 3; flex-direction: column; align-items: stretch; gap: 12px; text-align: center; pointer-events: auto; background: none; border: 0; padding: 0; animation: nav-in 480ms cubic-bezier(.22, 1, .36, 1) 260ms both; }
+  html .nav.is-open .nav__actions .btn { width: 100%; height: 52px; justify-content: center; border-radius: 999px; }
+  html .nav.is-open .nav__actions .nav__link { justify-content: center; height: 44px; font-size: 17px; }
+  html .nav.is-open .nav__link[aria-current="location"] { color: var(--ink); }
+  html .nav.is-open .nav__link[aria-current="location"]::after { content: ""; display: inline-block; position: static; width: 8px; height: 8px; margin-left: 12px; border-radius: 50%; background: var(--ink); }
+}
+@keyframes nav-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { html .nav, .nav__glide { transition: none; } html .nav.is-open .nav__item, html .nav.is-open .nav__actions { animation: none; } }
+/* the skip link is a flex child of the bar and its gap pushed the logo in: take it out of the flow (it still shows on focus) */
+html .nav .nav__bar > .skip-link { position: absolute; }
