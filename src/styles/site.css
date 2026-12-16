@@ -92,7 +92,6 @@ main > section.section > .wrap { justify-content: center; }
   .hero--mark.is-live::after { animation-play-state: running; }
   .hero--mark h1 .ln { overflow: clip; padding-bottom: .08em; margin-bottom: -.08em; }
 }
-}
 @keyframes fade8 { from { opacity: 0; transform: translateY(8px); } }
 @keyframes glowflow { from { transform: translateX(-5%) scaleX(1); } to { transform: translateX(5%) scaleX(1.1); } }
 @keyframes rise { from { transform: translateY(105%); } }
