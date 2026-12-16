@@ -32,13 +32,14 @@ function answer(a: HTMLElement, on: boolean, redraw: boolean) {
   a.addEventListener('animationend', end);
 }
 needs.forEach((b, i) => {
-  b.addEventListener('click', () => pick(b.dataset.need!));
+  b.addEventListener('click', () => { pick(b.dataset.need!); chip(b.dataset.need!); });   // the enquiry form's chip follows the pick
   b.addEventListener('keydown', (e) => {
     const n = needs.length;
     const j = e.key === 'ArrowDown' ? (i + 1) % n : e.key === 'ArrowUp' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
     if (j < 0) return;
     e.preventDefault();
     pick(needs[j].dataset.need!, true);
+    chip(needs[j].dataset.need!);
   });
 });
 /* the pictures loop only on screen, and the open card draws itself in when the section first arrives */
@@ -348,3 +349,13 @@ $$<HTMLTextAreaElement>('.form textarea').forEach((t) => {
   const grow = () => { t.style.height = 'auto'; t.style.height = `${t.scrollHeight}px`; };
   t.addEventListener('input', grow);
 });
+
+/* print: every answer is written out, then the page goes back to how it was (closing.css has the print sheet).
+   The name="faq" group lets only one answer stay open, so the name is lifted while printing. */
+let wasOpen: HTMLDetailsElement[] = [];
+addEventListener('beforeprint', () => {
+  const all = $$<HTMLDetailsElement>('details[name="faq"]');
+  wasOpen = all.filter((d) => d.open);
+  all.forEach((d) => { d.removeAttribute('name'); d.open = true; });
+});
+addEventListener('afterprint', () => { $$<HTMLDetailsElement>('details:not([name])').forEach((d) => { d.setAttribute('name', 'faq'); d.open = wasOpen.includes(d); }); });

@@ -20,3 +20,16 @@ footer.closing .closing__top::before { display: block; height: 320px; bottom: au
 @media (max-width: 819px) { .foot__nav { margin: 0; width: 100%; } footer.closing .closing__top { padding-top: 140px !important; } #questions { padding-bottom: 96px !important; } }
 /* a 900px-tall desktop: keep the whole closing on one screen (the fade above still gives the air) */
 @media (min-width: 1024px) and (max-height: 960px) { footer.closing .closing__top { padding-top: 130px !important; padding-bottom: var(--s-5) !important; } .closing__bottom { padding-block: var(--s-4); } }
+
+/* print: just the terms, the questions and how to reach us, on white, as one plain sheet */
+@media print {
+  header.nav, body > nav.actionbar, .hero, #services, #system, #process, #chain, .form, .closing__bottom, .skip-link { display: none !important; }
+  html, body, main > section, footer.closing, .closing__top, .qa__panel { background: #fff !important; color: #000 !important; box-shadow: none !important; border-color: #bbb !important; }
+  .closing__top::before { display: none !important; }
+  main > section, footer.closing { min-height: 0 !important; height: auto !important; padding: 16px 0 !important; }
+  main > section *, footer.closing * { color: #000 !important; }
+  a { text-decoration: underline; }
+  details::details-content { content-visibility: visible !important; display: block !important; height: auto !important; }
+  [data-rv], [data-stagger], [data-stagger] > * { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+  details, #terms, .qa__list > * { break-inside: avoid; }
+}
