@@ -249,7 +249,7 @@ if (proc && procStage) {
     const pin = story.matches;
     items.forEach((it, i) => {
       const d = f - i;   // held while within .15 of its stage, gone by .47: two stages never show at once
-      it.style.opacity = pin ? String(clamp(1 - (Math.abs(d) - 0.15) / 0.32)) : '';
+      it.style.opacity = pin ? String(clamp(1 - (Math.abs(d) - 0.12) / 0.38)) : '';
       it.style.setProperty('--d', pin ? d.toFixed(4) : '0');
     });
     const i = Math.min(2, Math.floor(f));
@@ -261,23 +261,27 @@ if (proc && procStage) {
       ticks.forEach((t, j) => (j === k ? t.setAttribute('aria-current', 'step') : t.removeAttribute('aria-current')));
     }
   };
-  const loop = () => {
-    f += (goal - f) * 0.08;
+  // Lenis eases the scroll; this eases the stage after it (time-based, ~170ms) so a stage change never snaps
+  let lastT = 0;
+  const loop = (now: number) => {
+    const dt = Math.min(64, now - (lastT || now - 16));
+    lastT = now;
+    f += (goal - f) * (1 - Math.exp(-dt / 170));
     if (Math.abs(goal - f) < 0.0005) f = goal;
     render();
-    raf = f === goal ? 0 : requestAnimationFrame(loop);
+    raf = f === goal ? (lastT = 0) : requestAnimationFrame(loop);
   };
   const tick = () => {
     if (reduced) { render(); return; }   // at rest: everything stacked, the dot on the first stage
-    if (story.matches) {                  // each stage holds for the outer 30% of its third, moves in the middle 40%
+    if (story.matches) {                  // each stage holds for the outer 20% of its third, moves in the middle 60%
       const r = progress(proc) * 3, i = Math.min(2, Math.floor(r));
-      goal = i + clamp((r - i - 0.3) / 0.4);
+      goal = i + clamp((r - i - 0.2) / 0.6);
     }
     else {                                // stacked: the stage nearest the middle of the screen
       const c = innerHeight * 0.55, t0 = items[0].getBoundingClientRect().top, t3 = items[3].getBoundingClientRect().top;
       goal = clamp((c - t0) / Math.max(1, t3 - t0)) * 3;
     }
-    if (lenis) { f = goal; render(); } else if (!raf) raf = requestAnimationFrame(loop);
+    if (!raf) raf = requestAnimationFrame(loop);
   };
   ticks.forEach((t, i) => t.addEventListener('click', () => {
     const top = proc.getBoundingClientRect().top + scrollY;

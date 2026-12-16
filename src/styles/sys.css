@@ -1,14 +1,18 @@
-/* system: a dark petrol ground. The five tool windows and the one system share one grid cell; ui.ts runs one
+/* system: a mid slate ground (between the light services and the petrol process). The five tool windows and the one system share one grid cell; ui.ts runs one
    timeline over them (transform and opacity only). Without script the two sit one under the other; on a phone
    the switch cross-fades them. The site's flat rule removes shadows, so the depth here is marked !important. */
 #system.sys {
   --hand: 240px;
   --io: cubic-bezier(.45, 0, .25, 1);
-  --bg: #142b30; --ink: #e9ece8; --muted: #a9b6b8; --edge: rgba(233, 236, 232, .18);
-  --line: rgba(233, 236, 232, .14); --line-strong: rgba(233, 236, 232, .28); --action: #e9ece8; --action-ink: #142b30;
+  --bg: #4d656a; --ink: #e9ece8; --muted: #d3dcdd; --edge: rgba(233, 236, 232, .22);
+  --line: rgba(233, 236, 232, .18); --line-strong: rgba(233, 236, 232, .32); --action: #e9ece8; --action-ink: #142b30;
   color: var(--ink);
-  /* light in from services, light out into process; the pin lives between the two hand-overs */
-  background: linear-gradient(to bottom, #dfe4e1 0, #d3dad8 calc(var(--hand) * .12), #b3c0c0 calc(var(--hand) * .28), #7f9296 calc(var(--hand) * .46), #46606a calc(var(--hand) * .66), #223d44 calc(var(--hand) * .86), #142b30 var(--hand), #142b30 100%);
+  /* the page darkens one step at a time: services light -> this section a mid slate -> process petrol.
+     Light in over the first hand-over, mid for the pin, then down to petrol over the last one. */
+  background: linear-gradient(to bottom,
+    #dfe4e1 0, #d3dad8 calc(var(--hand) * .12), #b3c0c0 calc(var(--hand) * .28), #8fa2a5 calc(var(--hand) * .46), #6a8085 calc(var(--hand) * .66), #55696f calc(var(--hand) * .86), #4d656a var(--hand),
+    #4d656a calc(100% - var(--hand)),
+    #43595f calc(100% - var(--hand) * .86), #384e54 calc(100% - var(--hand) * .66), #2d444a calc(100% - var(--hand) * .46), #213a40 calc(100% - var(--hand) * .26), #1a3238 calc(100% - var(--hand) * .12), #142b30 100%);
 }
 main > section#system.sys { padding-block: var(--hand); }
 #system .section-head { max-width: 900px; margin-bottom: 0; }

@@ -27,9 +27,9 @@
 .proc__you b { display: none; }
 html:not(.js) .proc__you { display: none; }
 
-/* a wide screen with motion: one 100svh stage held while the section scrolls 3.5 more screens */
+/* a wide screen with motion: one 100svh stage held while the section scrolls 5.5 more screens */
 @media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
-  html.js #process { height: 450vh; height: 450svh; padding: 0; }
+  html.js #process { height: 650vh; height: 650svh; padding: 0; }
   html.js #process > .wrap { height: 100%; display: block; }
   html.js .proc__stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 0; padding: calc(var(--nav) + 28px) 0 28px; }
 
