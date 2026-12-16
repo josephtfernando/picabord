@@ -21,6 +21,7 @@ if (nav) {
   };
   const read = () => {
     raf = 0;
+    nav.style.setProperty('--t', Math.min(1, Math.max(0, scrollY / 110)).toFixed(3));   // hero top = plain bar, 110px down = pill
     const t = under(40)?.matches(DARK) ? 'dark' : 'light';
     if (t !== tone) { tone = t; nav.dataset.tone = t; }
     const s = under(innerHeight * 0.4);

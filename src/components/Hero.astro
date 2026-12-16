@@ -1,12 +1,17 @@
 ---
 import { EMAIL } from '../data/content';
 import { VIEWBOX, pieces } from '../data/mark';
-const mark = `${pieces.left} ${pieces.right} ${pieces.centre}`;
 ---
 <section class="hero hero--mark" aria-labelledby="hero-h" data-enter>
+  <div class="hero__aura" aria-hidden="true"></div>
+  <div class="hero__grain" aria-hidden="true"></div>
   <div class="wrap hero__wrap">
     <div class="hero-text hero__text hero__stack">
-      <svg class="hero__mark" viewBox={VIEWBOX} aria-hidden="true" focusable="false"><path d={mark}/></svg>
+      <svg class="hero__mark" viewBox={VIEWBOX} aria-hidden="true" focusable="false">
+        <g class="hm hm--l"><path d={pieces.left}/></g>
+        <g class="hm hm--c"><path d={pieces.centre}/></g>
+        <g class="hm hm--r"><path d={pieces.right}/></g>
+      </svg>
       <p class="hero__pill">Chennai · Software engineering</p>
       <h1 id="hero-h"><span class="ln"><span>Software that fits</span></span>
 <span class="ln"><span>how your team works</span></span></h1>
